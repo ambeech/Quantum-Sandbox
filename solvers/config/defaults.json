@@ -1,0 +1,64 @@
+{
+    "SolverTISE": {
+        "Units": {
+                "time": "ns",
+                "mass": "m_e",
+                "energy": "eV",
+                "charge": "e",
+                "hBar": "h_bar",
+                "permittivity": "epsilon0",
+                "permeability": "mu0",
+                "speedOfLight": "c"
+        },
+        "1D": {
+            "Window": {
+                "xMin": -10,
+                "xMax": 10
+            },
+            "Solver": {
+                "xMin": -10,
+                "xMax": 10,
+                "xSteps": 501
+            },
+            "BoundConds": {
+                "xMin": "Dirichlet",
+                "xMax": "Dirichlet"
+            }
+        },
+        "2D": {
+
+        }
+    },
+    "SolverTDSE": {
+        "Units": {
+                "time": "ns",
+                "mass": "m_e",
+                "energy": "eV",
+                "charge": "e",
+                "hBar": "h_bar",
+                "permittivity": "epsilon0",
+                "permeability": "mu0",
+                "speedOfLight": "c"
+        },
+        "1D": {
+            "Window": {
+                "xMin": -10,
+                "xMax": 10
+            },
+            "Solver": {
+                "xMin": -10,
+                "xMax": 10,
+                "xSteps": 501,
+                "tStop": 10,
+                "tSteps": 1001
+            },
+            "BoundConds": {
+                "xMin": "Dirichlet",
+                "xMax": "Dirichlet"
+            }
+        },
+        "2D": {
+
+        }
+    }
+}

@@ -1,0 +1,58 @@
+{
+    "SolverTISE": {
+        "1D": {
+            "BoundConds": ["Dirichlet", "Neumann", "Robin", "Cauchy", "Periodic", "Bloch"],
+            "Units": {
+                "time": ["day", "hr", "min", "s", "ms", "us", "ns", "ps", "fs", "as"],
+                "mass": ["kg", "g", "m_e", "m_p", "m_n"],
+                "energy": ["J", "eV"],
+                "charge": ["C", "e"],
+                "h_bar": ["Js", "eVs", "h_bar"],
+                "permittivity": ["F/m", "e^2/eVum", "epsilon0"],
+                "permeability": ["N/A^2", "mu0"],
+                "speedOfLight": ["m/s", "c"]
+            }
+        },
+        "2D": {
+
+            "Units": {
+                "time": ["day", "hr", "min", "s", "ms", "us", "ns", "ps", "fs", "as"],
+                "mass": ["kg", "g", "m_e", "m_p", "m_n"],
+                "energy": ["J", "eV"],
+                "charge": ["C", "e"],
+                "h_bar": ["Js", "eVs", "h_bar"],
+                "permittivity": ["F/m", "e^2/eVum", "epsilon0"],
+                "permeability": ["N/A^2", "mu0"],
+                "speedOfLight": ["m/s", "c"]
+            }
+        }
+    },
+    "SolverTDSE": {
+        "1D": {
+            "BoundConds": ["Dirichlet", "Neumann", "Robin", "Cauchy", "Periodic", "Bloch"],
+            "Units": {
+                "time": ["day", "hr", "min", "s", "ms", "us", "ns", "ps", "fs", "as"],
+                "mass": ["kg", "g", "m_e", "m_p", "m_n"],
+                "energy": ["J", "eV"],
+                "charge": ["C", "e"],
+                "h_bar": ["Js", "eVs", "h_bar"],
+                "permittivity": ["F/m", "e^2/eVum", "epsilon0"],
+                "permeability": ["N/A^2", "mu0"],
+                "speedOfLight": ["m/s", "c"]
+            }
+        },
+        "2D": {
+
+            "Units": {
+                "time": ["day", "hr", "min", "s", "ms", "us", "ns", "ps", "fs", "as"],
+                "mass": ["kg", "g", "m_e", "m_p", "m_n"],
+                "energy": ["J", "eV"],
+                "charge": ["C", "e"],
+                "h_bar": ["Js", "eVs", "h_bar"],
+                "permittivity": ["F/m", "e^2/eVum", "epsilon0"],
+                "permeability": ["N/A^2", "mu0"],
+                "speedOfLight": ["m/s", "c"]
+            }
+        }
+    }
+}

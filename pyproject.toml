@@ -1,0 +1,5 @@
+[project]
+name = "Quantum Sandbox"
+
+[tool.pyside6-project]
+files = ["mainwidget.py", "solvers/SolverTISE.py", "solvers/SolverTISE1D.py", "solvers/config/defaults.json", "solvers/config/options.json", "spike/ADI_2D_v1.py", "spike/ADI_2D_v2.py", "spike/CrankNicolson_1D.py", "spike/TISE_Matrix.py", "ui/file.txt", "ui/mainwindow.ui", "ui/tdsemainwindow.ui", "ui/tisemainwindow.ui", "ui_form.py", "ui_mainwindow.py", "ui_tdsemainwindow.py", "ui_tisemainwindow.py"]
