@@ -60,33 +60,33 @@ class Ui_MainWindow(object):
 
         self.optionsInnerLayout = QVBoxLayout()
         self.optionsInnerLayout.setObjectName(u"optionsInnerLayout")
-        self.aboutQtButton = QPushButton(self.centralwidget)
-        self.aboutQtButton.setObjectName(u"aboutQtButton")
-        sizePolicy = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        self.pushButton = QPushButton(self.centralwidget)
+        self.pushButton.setObjectName(u"pushButton")
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
         sizePolicy.setHorizontalStretch(0)
         sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.aboutQtButton.sizePolicy().hasHeightForWidth())
-        self.aboutQtButton.setSizePolicy(sizePolicy)
+        sizePolicy.setHeightForWidth(self.pushButton.sizePolicy().hasHeightForWidth())
+        self.pushButton.setSizePolicy(sizePolicy)
 
-        self.optionsInnerLayout.addWidget(self.aboutQtButton)
+        self.optionsInnerLayout.addWidget(self.pushButton)
 
         self.aboutAppButton = QPushButton(self.centralwidget)
         self.aboutAppButton.setObjectName(u"aboutAppButton")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
-        sizePolicy1.setHeightForWidth(self.aboutAppButton.sizePolicy().hasHeightForWidth())
-        self.aboutAppButton.setSizePolicy(sizePolicy1)
+        sizePolicy.setHeightForWidth(self.aboutAppButton.sizePolicy().hasHeightForWidth())
+        self.aboutAppButton.setSizePolicy(sizePolicy)
         self.aboutAppButton.setMinimumSize(QSize(0, 0))
 
         self.optionsInnerLayout.addWidget(self.aboutAppButton)
 
-        self.pushButton = QPushButton(self.centralwidget)
-        self.pushButton.setObjectName(u"pushButton")
-        sizePolicy1.setHeightForWidth(self.pushButton.sizePolicy().hasHeightForWidth())
-        self.pushButton.setSizePolicy(sizePolicy1)
+        self.aboutQtButton = QPushButton(self.centralwidget)
+        self.aboutQtButton.setObjectName(u"aboutQtButton")
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.aboutQtButton.sizePolicy().hasHeightForWidth())
+        self.aboutQtButton.setSizePolicy(sizePolicy1)
 
-        self.optionsInnerLayout.addWidget(self.pushButton)
+        self.optionsInnerLayout.addWidget(self.aboutQtButton)
 
         self.optionsInnerLayout.setStretch(0, 1)
         self.optionsInnerLayout.setStretch(1, 1)
@@ -128,7 +128,7 @@ class Ui_MainWindow(object):
         self.modulesScrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 607, 555))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 652, 555))
         self.verticalLayout_2 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.modulesToolbox = QToolBox(self.scrollAreaWidgetContents)
@@ -138,31 +138,66 @@ class Ui_MainWindow(object):
         self.modulesToolbox.setFont(font2)
         self.tisePage = QWidget()
         self.tisePage.setObjectName(u"tisePage")
-        self.tisePage.setGeometry(QRect(0, 0, 432, 257))
+        self.tisePage.setGeometry(QRect(0, 0, 634, 257))
+        self.verticalLayout_4 = QVBoxLayout(self.tisePage)
+        self.verticalLayout_4.setObjectName(u"verticalLayout_4")
+        self.tiseStartLayout = QHBoxLayout()
+        self.tiseStartLayout.setObjectName(u"tiseStartLayout")
+        self.tise1DStartButton = QPushButton(self.tisePage)
+        self.tise1DStartButton.setObjectName(u"tise1DStartButton")
+
+        self.tiseStartLayout.addWidget(self.tise1DStartButton)
+
+        self.tise2DStartButton = QPushButton(self.tisePage)
+        self.tise2DStartButton.setObjectName(u"tise2DStartButton")
+
+        self.tiseStartLayout.addWidget(self.tise2DStartButton)
+
+        self.tise3DStartButton = QPushButton(self.tisePage)
+        self.tise3DStartButton.setObjectName(u"tise3DStartButton")
+
+        self.tiseStartLayout.addWidget(self.tise3DStartButton)
+
+        self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.tiseStartLayout.addItem(self.horizontalSpacer)
+
+
+        self.verticalLayout_4.addLayout(self.tiseStartLayout)
+
+        self.tiseDescLabel = QLabel(self.tisePage)
+        self.tiseDescLabel.setObjectName(u"tiseDescLabel")
+        font3 = QFont()
+        font3.setPointSize(10)
+        self.tiseDescLabel.setFont(font3)
+        self.tiseDescLabel.setWordWrap(True)
+
+        self.verticalLayout_4.addWidget(self.tiseDescLabel)
+
         self.modulesToolbox.addItem(self.tisePage, u"Time-Independent Schrodinger Equation")
         self.tdsePage = QWidget()
         self.tdsePage.setObjectName(u"tdsePage")
-        self.tdsePage.setGeometry(QRect(0, 0, 432, 257))
+        self.tdsePage.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.tdsePage, u"Time-Dependent Schrodinger Equation")
         self.measurementPage = QWidget()
         self.measurementPage.setObjectName(u"measurementPage")
-        self.measurementPage.setGeometry(QRect(0, 0, 589, 257))
+        self.measurementPage.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.measurementPage, u"Measurement")
         self.multipleParticles = QWidget()
         self.multipleParticles.setObjectName(u"multipleParticles")
-        self.multipleParticles.setGeometry(QRect(0, 0, 432, 257))
+        self.multipleParticles.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.multipleParticles, u"Multiple Particles")
         self.solidStatePage = QWidget()
         self.solidStatePage.setObjectName(u"solidStatePage")
-        self.solidStatePage.setGeometry(QRect(0, 0, 432, 257))
+        self.solidStatePage.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.solidStatePage, u"Solid State Physics")
         self.quantumComputingPage = QWidget()
         self.quantumComputingPage.setObjectName(u"quantumComputingPage")
-        self.quantumComputingPage.setGeometry(QRect(0, 0, 432, 257))
+        self.quantumComputingPage.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.quantumComputingPage, u"Quantum Computing")
         self.samplesPage = QWidget()
         self.samplesPage.setObjectName(u"samplesPage")
-        self.samplesPage.setGeometry(QRect(0, 0, 432, 257))
+        self.samplesPage.setGeometry(QRect(0, 0, 634, 257))
         self.modulesToolbox.addItem(self.samplesPage, u"Sample Simulations")
 
         self.verticalLayout_2.addWidget(self.modulesToolbox)
@@ -174,8 +209,8 @@ class Ui_MainWindow(object):
 
         self.horizontalLayout.addWidget(self.modulesFrame)
 
-        self.horizontalLayout.setStretch(0, 1)
-        self.horizontalLayout.setStretch(1, 2)
+        self.horizontalLayout.setStretch(0, 2)
+        self.horizontalLayout.setStretch(1, 5)
 
         self.verticalLayout_3.addLayout(self.horizontalLayout)
 
@@ -194,7 +229,7 @@ class Ui_MainWindow(object):
 
         self.retranslateUi(MainWindow)
 
-        self.modulesToolbox.setCurrentIndex(2)
+        self.modulesToolbox.setCurrentIndex(0)
 
 
         QMetaObject.connectSlotsByName(MainWindow)
@@ -204,10 +239,18 @@ class Ui_MainWindow(object):
         MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Quantum Sandbox", None))
         self.qSandboxLabel.setText(QCoreApplication.translate("MainWindow", u"Quantum\n"
 "Sandbox", None))
-        self.aboutQtButton.setText(QCoreApplication.translate("MainWindow", u"About Qt", None))
-        self.aboutAppButton.setText(QCoreApplication.translate("MainWindow", u"About Quantum Sandbox", None))
         self.pushButton.setText(QCoreApplication.translate("MainWindow", u"Settings", None))
+        self.aboutAppButton.setText(QCoreApplication.translate("MainWindow", u"About Quantum Sandbox", None))
+        self.aboutQtButton.setText(QCoreApplication.translate("MainWindow", u"About Qt", None))
         self.modulesLabel.setText(QCoreApplication.translate("MainWindow", u"Modules", None))
+        self.tise1DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (1D)", None))
+        self.tise2DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (2D)", None))
+        self.tise3DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (3D)", None))
+        self.tiseDescLabel.setText(QCoreApplication.translate("MainWindow", u"This module numerically solves the time-independent Schrodinger equation (TISE) for an arbitrary potential energy function, represented in position-space. The user may select which eigenstates to solve for. The resulting wavefunctions will be plotted alongside the potential energy. The user may additionally plot an energy ladder diagram to visualize the eigenenergies of the system. Furthermore, several observabes can be calculated, and the system as a whole can be parametrized in terms of user-defined variables.\n"
+"\n"
+"This module has variants for 1D, 2D, and 3D systems. For the latter two, color maps are used to represent the wavefunction, and systems involving magnetic fields can be defined.\n"
+"\n"
+"Computations made using this module can be saved and used to construct initial states to be studied in the Time-Dependent Schrodinger Equation module.", None))
         self.modulesToolbox.setItemText(self.modulesToolbox.indexOf(self.tisePage), QCoreApplication.translate("MainWindow", u"Time-Independent Schrodinger Equation", None))
         self.modulesToolbox.setItemText(self.modulesToolbox.indexOf(self.tdsePage), QCoreApplication.translate("MainWindow", u"Time-Dependent Schrodinger Equation", None))
         self.modulesToolbox.setItemText(self.modulesToolbox.indexOf(self.measurementPage), QCoreApplication.translate("MainWindow", u"Measurement", None))
