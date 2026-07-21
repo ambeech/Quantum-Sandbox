@@ -25,7 +25,7 @@ class Ui_TISEMainWindow(object):
     def setupUi(self, TISEMainWindow):
         if not TISEMainWindow.objectName():
             TISEMainWindow.setObjectName(u"TISEMainWindow")
-        TISEMainWindow.resize(1309, 894)
+        TISEMainWindow.resize(974, 701)
         self.verticalLayout_11 = QVBoxLayout(TISEMainWindow)
         self.verticalLayout_11.setObjectName(u"verticalLayout_11")
         self.tabDSelect = QTabWidget(TISEMainWindow)
@@ -49,7 +49,7 @@ class Ui_TISEMainWindow(object):
         font.setBold(True)
         font.setKerning(True)
         self.label.setFont(font)
-        self.label.setAlignment(Qt.AlignCenter)
+        self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.verticalLayout_2.addWidget(self.label)
 
@@ -261,7 +261,7 @@ class Ui_TISEMainWindow(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 304, 123))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 94, 128))
         self.scrollArea.setWidget(self.scrollAreaWidgetContents)
 
         self.horizontalLayout_3.addWidget(self.scrollArea)
@@ -286,7 +286,7 @@ class Ui_TISEMainWindow(object):
         self.horizontalLayout_12.setObjectName(u"horizontalLayout_12")
         self.label_8 = QLabel(self.potentialenergy)
         self.label_8.setObjectName(u"label_8")
-        self.label_8.setAlignment(Qt.AlignCenter)
+        self.label_8.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_12.addWidget(self.label_8)
 
@@ -294,7 +294,7 @@ class Ui_TISEMainWindow(object):
         self.lineEdit.setObjectName(u"lineEdit")
         sizePolicy1.setHeightForWidth(self.lineEdit.sizePolicy().hasHeightForWidth())
         self.lineEdit.setSizePolicy(sizePolicy1)
-        self.lineEdit.setAlignment(Qt.AlignCenter)
+        self.lineEdit.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.horizontalLayout_12.addWidget(self.lineEdit)
 
@@ -333,7 +333,7 @@ class Ui_TISEMainWindow(object):
         self.horizontalLayout_5.setObjectName(u"horizontalLayout_5")
         self.formLayout_16 = QFormLayout()
         self.formLayout_16.setObjectName(u"formLayout_16")
-        self.formLayout_16.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_16.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_27 = QLabel(self.solutionparameters)
         self.label_27.setObjectName(u"label_27")
 
@@ -359,7 +359,7 @@ class Ui_TISEMainWindow(object):
 
         self.formLayout_7 = QFormLayout()
         self.formLayout_7.setObjectName(u"formLayout_7")
-        self.formLayout_7.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_7.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_7 = QLabel(self.solutionparameters)
         self.label_7.setObjectName(u"label_7")
 
@@ -572,7 +572,7 @@ class Ui_TISEMainWindow(object):
         self.gridLayout_3.setObjectName(u"gridLayout_3")
         self.formLayout_8 = QFormLayout()
         self.formLayout_8.setObjectName(u"formLayout_8")
-        self.formLayout_8.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_8.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_14 = QLabel(self.plotsettings_2)
         self.label_14.setObjectName(u"label_14")
 
@@ -598,7 +598,7 @@ class Ui_TISEMainWindow(object):
 
         self.formLayout_9 = QFormLayout()
         self.formLayout_9.setObjectName(u"formLayout_9")
-        self.formLayout_9.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_9.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_16 = QLabel(self.plotsettings_2)
         self.label_16.setObjectName(u"label_16")
 
@@ -660,7 +660,7 @@ class Ui_TISEMainWindow(object):
         self.verticalLayout_20.setObjectName(u"verticalLayout_20")
         self.formLayout_10 = QFormLayout()
         self.formLayout_10.setObjectName(u"formLayout_10")
-        self.formLayout_10.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_10.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.lineEdit_8 = QLineEdit(self.plotsettings_2)
         self.lineEdit_8.setObjectName(u"lineEdit_8")
         sizePolicy5 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
@@ -687,7 +687,7 @@ class Ui_TISEMainWindow(object):
         self.scrollArea_2.setWidgetResizable(True)
         self.scrollAreaWidgetContents_2 = QWidget()
         self.scrollAreaWidgetContents_2.setObjectName(u"scrollAreaWidgetContents_2")
-        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 227, 130))
+        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 171, 128))
         self.scrollArea_2.setWidget(self.scrollAreaWidgetContents_2)
 
         self.horizontalLayout_7.addWidget(self.scrollArea_2)
@@ -706,7 +706,7 @@ class Ui_TISEMainWindow(object):
         self.horizontalLayout_8.setObjectName(u"horizontalLayout_8")
         self.formLayout_11 = QFormLayout()
         self.formLayout_11.setObjectName(u"formLayout_11")
-        self.formLayout_11.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_11.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_20 = QLabel(self.potentialenergy_2)
         self.label_20.setObjectName(u"label_20")
 
@@ -729,7 +729,7 @@ class Ui_TISEMainWindow(object):
 
         self.formLayout_12 = QFormLayout()
         self.formLayout_12.setObjectName(u"formLayout_12")
-        self.formLayout_12.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_12.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_21 = QLabel(self.potentialenergy_2)
         self.label_21.setObjectName(u"label_21")
 
@@ -765,7 +765,7 @@ class Ui_TISEMainWindow(object):
 
         self.formLayout_13 = QFormLayout()
         self.formLayout_13.setObjectName(u"formLayout_13")
-        self.formLayout_13.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_13.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_22 = QLabel(self.potentialenergy_2)
         self.label_22.setObjectName(u"label_22")
 
@@ -808,7 +808,7 @@ class Ui_TISEMainWindow(object):
         self.horizontalLayout_9.setObjectName(u"horizontalLayout_9")
         self.formLayout_15 = QFormLayout()
         self.formLayout_15.setObjectName(u"formLayout_15")
-        self.formLayout_15.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_15.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_25 = QLabel(self.solutionparameters_2)
         self.label_25.setObjectName(u"label_25")
 
@@ -854,7 +854,7 @@ class Ui_TISEMainWindow(object):
 
         self.formLayout_14 = QFormLayout()
         self.formLayout_14.setObjectName(u"formLayout_14")
-        self.formLayout_14.setFormAlignment(Qt.AlignHCenter|Qt.AlignTop)
+        self.formLayout_14.setFormAlignment(Qt.AlignmentFlag.AlignHCenter|Qt.AlignmentFlag.AlignTop)
         self.label_23 = QLabel(self.solutionparameters_2)
         self.label_23.setObjectName(u"label_23")
 

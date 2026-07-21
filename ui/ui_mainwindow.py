@@ -17,19 +17,26 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QPainter, QPalette, QPixmap, QRadialGradient,
     QTransform)
 from PySide6.QtWidgets import (QApplication, QFrame, QHBoxLayout, QLabel,
-    QMainWindow, QMenu, QMenuBar, QPushButton,
-    QScrollArea, QSizePolicy, QSpacerItem, QStatusBar,
-    QToolBox, QVBoxLayout, QWidget)
+    QLayout, QMainWindow, QMenu, QMenuBar,
+    QPushButton, QScrollArea, QSizePolicy, QSpacerItem,
+    QStatusBar, QToolBox, QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
         if not MainWindow.objectName():
             MainWindow.setObjectName(u"MainWindow")
-        MainWindow.resize(970, 688)
+        MainWindow.resize(1100, 700)
+        sizePolicy = QSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Preferred)
+        sizePolicy.setHorizontalStretch(0)
+        sizePolicy.setVerticalStretch(0)
+        sizePolicy.setHeightForWidth(MainWindow.sizePolicy().hasHeightForWidth())
+        MainWindow.setSizePolicy(sizePolicy)
+        MainWindow.setMinimumSize(QSize(600, 450))
         self.centralwidget = QWidget(MainWindow)
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayout_3 = QVBoxLayout(self.centralwidget)
         self.verticalLayout_3.setObjectName(u"verticalLayout_3")
+        self.verticalLayout_3.setContentsMargins(9, -1, -1, -1)
         self.horizontalLayout = QHBoxLayout()
         self.horizontalLayout.setObjectName(u"horizontalLayout")
         self.titleLayout = QVBoxLayout()
@@ -62,29 +69,29 @@ class Ui_MainWindow(object):
         self.optionsInnerLayout.setObjectName(u"optionsInnerLayout")
         self.pushButton = QPushButton(self.centralwidget)
         self.pushButton.setObjectName(u"pushButton")
-        sizePolicy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        sizePolicy.setHorizontalStretch(0)
-        sizePolicy.setVerticalStretch(0)
-        sizePolicy.setHeightForWidth(self.pushButton.sizePolicy().hasHeightForWidth())
-        self.pushButton.setSizePolicy(sizePolicy)
+        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+        sizePolicy1.setHorizontalStretch(0)
+        sizePolicy1.setVerticalStretch(0)
+        sizePolicy1.setHeightForWidth(self.pushButton.sizePolicy().hasHeightForWidth())
+        self.pushButton.setSizePolicy(sizePolicy1)
 
         self.optionsInnerLayout.addWidget(self.pushButton)
 
         self.aboutAppButton = QPushButton(self.centralwidget)
         self.aboutAppButton.setObjectName(u"aboutAppButton")
-        sizePolicy.setHeightForWidth(self.aboutAppButton.sizePolicy().hasHeightForWidth())
-        self.aboutAppButton.setSizePolicy(sizePolicy)
+        sizePolicy1.setHeightForWidth(self.aboutAppButton.sizePolicy().hasHeightForWidth())
+        self.aboutAppButton.setSizePolicy(sizePolicy1)
         self.aboutAppButton.setMinimumSize(QSize(0, 0))
 
         self.optionsInnerLayout.addWidget(self.aboutAppButton)
 
         self.aboutQtButton = QPushButton(self.centralwidget)
         self.aboutQtButton.setObjectName(u"aboutQtButton")
-        sizePolicy1 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
-        sizePolicy1.setHorizontalStretch(0)
-        sizePolicy1.setVerticalStretch(0)
-        sizePolicy1.setHeightForWidth(self.aboutQtButton.sizePolicy().hasHeightForWidth())
-        self.aboutQtButton.setSizePolicy(sizePolicy1)
+        sizePolicy2 = QSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+        sizePolicy2.setHorizontalStretch(0)
+        sizePolicy2.setVerticalStretch(0)
+        sizePolicy2.setHeightForWidth(self.aboutQtButton.sizePolicy().hasHeightForWidth())
+        self.aboutQtButton.setSizePolicy(sizePolicy2)
 
         self.optionsInnerLayout.addWidget(self.aboutQtButton)
 
@@ -128,7 +135,7 @@ class Ui_MainWindow(object):
         self.modulesScrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 652, 555))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 745, 567))
         self.verticalLayout_2 = QVBoxLayout(self.scrollAreaWidgetContents)
         self.verticalLayout_2.setObjectName(u"verticalLayout_2")
         self.modulesToolbox = QToolBox(self.scrollAreaWidgetContents)
@@ -138,11 +145,12 @@ class Ui_MainWindow(object):
         self.modulesToolbox.setFont(font2)
         self.tisePage = QWidget()
         self.tisePage.setObjectName(u"tisePage")
-        self.tisePage.setGeometry(QRect(0, 0, 634, 257))
+        self.tisePage.setGeometry(QRect(0, 0, 727, 269))
         self.verticalLayout_4 = QVBoxLayout(self.tisePage)
         self.verticalLayout_4.setObjectName(u"verticalLayout_4")
         self.tiseStartLayout = QHBoxLayout()
         self.tiseStartLayout.setObjectName(u"tiseStartLayout")
+        self.tiseStartLayout.setSizeConstraint(QLayout.SizeConstraint.SetMaximumSize)
         self.tise1DStartButton = QPushButton(self.tisePage)
         self.tise1DStartButton.setObjectName(u"tise1DStartButton")
 
@@ -158,12 +166,18 @@ class Ui_MainWindow(object):
 
         self.tiseStartLayout.addWidget(self.tise3DStartButton)
 
-        self.horizontalSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+        self.tiseStartLayoutSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
 
-        self.tiseStartLayout.addItem(self.horizontalSpacer)
+        self.tiseStartLayout.addItem(self.tiseStartLayoutSpacer)
 
 
         self.verticalLayout_4.addLayout(self.tiseStartLayout)
+
+        self.tiseDescLayout = QHBoxLayout()
+        self.tiseDescLayout.setObjectName(u"tiseDescLayout")
+        self.tiseDescLeftScraper = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.tiseDescLayout.addItem(self.tiseDescLeftScraper)
 
         self.tiseDescLabel = QLabel(self.tisePage)
         self.tiseDescLabel.setObjectName(u"tiseDescLabel")
@@ -172,32 +186,42 @@ class Ui_MainWindow(object):
         self.tiseDescLabel.setFont(font3)
         self.tiseDescLabel.setWordWrap(True)
 
-        self.verticalLayout_4.addWidget(self.tiseDescLabel)
+        self.tiseDescLayout.addWidget(self.tiseDescLabel)
+
+        self.tiseDescRightSpacer = QSpacerItem(40, 20, QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
+
+        self.tiseDescLayout.addItem(self.tiseDescRightSpacer)
+
+        self.tiseDescLayout.setStretch(0, 1)
+        self.tiseDescLayout.setStretch(1, 50)
+        self.tiseDescLayout.setStretch(2, 1)
+
+        self.verticalLayout_4.addLayout(self.tiseDescLayout)
 
         self.modulesToolbox.addItem(self.tisePage, u"Time-Independent Schrodinger Equation")
         self.tdsePage = QWidget()
         self.tdsePage.setObjectName(u"tdsePage")
-        self.tdsePage.setGeometry(QRect(0, 0, 634, 257))
+        self.tdsePage.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.tdsePage, u"Time-Dependent Schrodinger Equation")
         self.measurementPage = QWidget()
         self.measurementPage.setObjectName(u"measurementPage")
-        self.measurementPage.setGeometry(QRect(0, 0, 634, 257))
+        self.measurementPage.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.measurementPage, u"Measurement")
         self.multipleParticles = QWidget()
         self.multipleParticles.setObjectName(u"multipleParticles")
-        self.multipleParticles.setGeometry(QRect(0, 0, 634, 257))
+        self.multipleParticles.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.multipleParticles, u"Multiple Particles")
         self.solidStatePage = QWidget()
         self.solidStatePage.setObjectName(u"solidStatePage")
-        self.solidStatePage.setGeometry(QRect(0, 0, 634, 257))
+        self.solidStatePage.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.solidStatePage, u"Solid State Physics")
         self.quantumComputingPage = QWidget()
         self.quantumComputingPage.setObjectName(u"quantumComputingPage")
-        self.quantumComputingPage.setGeometry(QRect(0, 0, 634, 257))
+        self.quantumComputingPage.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.quantumComputingPage, u"Quantum Computing")
         self.samplesPage = QWidget()
         self.samplesPage.setObjectName(u"samplesPage")
-        self.samplesPage.setGeometry(QRect(0, 0, 634, 257))
+        self.samplesPage.setGeometry(QRect(0, 0, 727, 269))
         self.modulesToolbox.addItem(self.samplesPage, u"Sample Simulations")
 
         self.verticalLayout_2.addWidget(self.modulesToolbox)
@@ -217,15 +241,24 @@ class Ui_MainWindow(object):
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
-        self.menubar.setGeometry(QRect(0, 0, 970, 23))
+        self.menubar.setGeometry(QRect(0, 0, 1100, 23))
         self.menuFile = QMenu(self.menubar)
         self.menuFile.setObjectName(u"menuFile")
+        self.menuEdit = QMenu(self.menubar)
+        self.menuEdit.setObjectName(u"menuEdit")
+        self.menuView = QMenu(self.menubar)
+        self.menuView.setObjectName(u"menuView")
+        self.menuHelp = QMenu(self.menubar)
+        self.menuHelp.setObjectName(u"menuHelp")
         MainWindow.setMenuBar(self.menubar)
         self.statusbar = QStatusBar(MainWindow)
         self.statusbar.setObjectName(u"statusbar")
         MainWindow.setStatusBar(self.statusbar)
 
         self.menubar.addAction(self.menuFile.menuAction())
+        self.menubar.addAction(self.menuEdit.menuAction())
+        self.menubar.addAction(self.menuView.menuAction())
+        self.menubar.addAction(self.menuHelp.menuAction())
 
         self.retranslateUi(MainWindow)
 
@@ -246,7 +279,8 @@ class Ui_MainWindow(object):
         self.tise1DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (1D)", None))
         self.tise2DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (2D)", None))
         self.tise3DStartButton.setText(QCoreApplication.translate("MainWindow", u"Start (3D)", None))
-        self.tiseDescLabel.setText(QCoreApplication.translate("MainWindow", u"This module numerically solves the time-independent Schrodinger equation (TISE) for an arbitrary potential energy function, represented in position-space. The user may select which eigenstates to solve for. The resulting wavefunctions will be plotted alongside the potential energy. The user may additionally plot an energy ladder diagram to visualize the eigenenergies of the system. Furthermore, several observabes can be calculated, and the system as a whole can be parametrized in terms of user-defined variables.\n"
+        self.tiseDescLabel.setText(QCoreApplication.translate("MainWindow", u"\n"
+"This module numerically solves the time-independent Schrodinger equation (TISE) for an arbitrary potential energy function, represented in position-space. The user may select which eigenstates to solve for. The resulting wavefunctions will be plotted alongside the potential energy. The user may additionally plot an energy ladder diagram to visualize the eigenenergies of the system. Furthermore, several observabes can be calculated, and the system as a whole can be parametrized in terms of user-defined variables.\n"
 "\n"
 "This module has variants for 1D, 2D, and 3D systems. For the latter two, color maps are used to represent the wavefunction, and systems involving magnetic fields can be defined.\n"
 "\n"
@@ -259,5 +293,8 @@ class Ui_MainWindow(object):
         self.modulesToolbox.setItemText(self.modulesToolbox.indexOf(self.quantumComputingPage), QCoreApplication.translate("MainWindow", u"Quantum Computing", None))
         self.modulesToolbox.setItemText(self.modulesToolbox.indexOf(self.samplesPage), QCoreApplication.translate("MainWindow", u"Sample Simulations", None))
         self.menuFile.setTitle(QCoreApplication.translate("MainWindow", u"File", None))
+        self.menuEdit.setTitle(QCoreApplication.translate("MainWindow", u"Edit", None))
+        self.menuView.setTitle(QCoreApplication.translate("MainWindow", u"View", None))
+        self.menuHelp.setTitle(QCoreApplication.translate("MainWindow", u"Help", None))
     # retranslateUi
 
