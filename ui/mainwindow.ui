@@ -363,19 +363,6 @@ Computations made using this module can be saved and used to construct initial s
                  <string>Multiple Particles</string>
                 </attribute>
                </widget>
-               <widget class="QWidget" name="solidStatePage">
-                <property name="geometry">
-                 <rect>
-                  <x>0</x>
-                  <y>0</y>
-                  <width>727</width>
-                  <height>269</height>
-                 </rect>
-                </property>
-                <attribute name="label">
-                 <string>Solid State Physics</string>
-                </attribute>
-               </widget>
                <widget class="QWidget" name="quantumComputingPage">
                 <property name="geometry">
                  <rect>
@@ -387,6 +374,19 @@ Computations made using this module can be saved and used to construct initial s
                 </property>
                 <attribute name="label">
                  <string>Quantum Computing</string>
+                </attribute>
+               </widget>
+               <widget class="QWidget" name="solidStatePage">
+                <property name="geometry">
+                 <rect>
+                  <x>0</x>
+                  <y>0</y>
+                  <width>727</width>
+                  <height>269</height>
+                 </rect>
+                </property>
+                <attribute name="label">
+                 <string>Solid State Physics</string>
                 </attribute>
                </widget>
                <widget class="QWidget" name="samplesPage">

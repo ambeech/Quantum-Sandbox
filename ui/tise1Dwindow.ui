@@ -6,69 +6,58 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>977</width>
-    <height>712</height>
+    <width>901</width>
+    <height>697</height>
    </rect>
+  </property>
+  <property name="baseSize">
+   <size>
+    <width>0</width>
+    <height>0</height>
+   </size>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="dockNestingEnabled">
+   <bool>true</bool>
+  </property>
+  <property name="dockOptions">
+   <set>QMainWindow::DockOption::AllowNestedDocks|QMainWindow::DockOption::AllowTabbedDocks|QMainWindow::DockOption::AnimatedDocks</set>
+  </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QTabWidget" name="menuTabs">
-    <property name="geometry">
-     <rect>
-      <x>30</x>
-      <y>430</y>
-      <width>901</width>
-      <height>211</height>
-     </rect>
-    </property>
-    <property name="currentIndex">
-     <number>4</number>
-    </property>
-    <widget class="QWidget" name="plotSettings">
-     <attribute name="title">
-      <string>Plot Settings</string>
-     </attribute>
-    </widget>
-    <widget class="QWidget" name="potentialEnergy">
-     <attribute name="title">
-      <string>Potential Energy</string>
-     </attribute>
-    </widget>
-    <widget class="QWidget" name="solutionSettings">
-     <attribute name="title">
-      <string>Solution Settings</string>
-     </attribute>
-    </widget>
-    <widget class="QWidget" name="displayQuantities">
-     <attribute name="title">
-      <string>Display Quantities</string>
-     </attribute>
-    </widget>
-    <widget class="QWidget" name="savedSolutions">
-     <attribute name="title">
-      <string>Saved Solutions</string>
-     </attribute>
-    </widget>
-   </widget>
-   <widget class="QWidget" name="plotWidget" native="true">
-    <property name="geometry">
-     <rect>
-      <x>170</x>
-      <y>30</y>
-      <width>581</width>
-      <height>371</height>
-     </rect>
-    </property>
-   </widget>
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QMdiArea" name="plotsMDI">
+      <property name="viewMode">
+       <enum>QMdiArea::ViewMode::SubWindowView</enum>
+      </property>
+      <property name="tabsClosable">
+       <bool>true</bool>
+      </property>
+      <property name="tabsMovable">
+       <bool>true</bool>
+      </property>
+      <widget class="QWidget" name="wavefnPlot">
+       <property name="windowTitle">
+        <string>Wavefunction Plot</string>
+       </property>
+      </widget>
+      <widget class="QWidget" name="enrgLdrPlot">
+       <property name="windowTitle">
+        <string>Energy Ladder Plot</string>
+       </property>
+      </widget>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>977</width>
+     <width>901</width>
      <height>23</height>
     </rect>
    </property>
@@ -76,6 +65,10 @@
     <property name="title">
      <string>File</string>
     </property>
+    <addaction name="actionOpen"/>
+    <addaction name="actionRecent"/>
+    <addaction name="separator"/>
+    <addaction name="actionSave_2"/>
    </widget>
    <widget class="QMenu" name="menuEdit">
     <property name="title">
@@ -98,6 +91,101 @@
    <addaction name="menuHelp"/>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
+  <widget class="QDockWidget" name="plotSettingsDock">
+   <property name="minimumSize">
+    <size>
+     <width>200</width>
+     <height>36</height>
+    </size>
+   </property>
+   <property name="autoFillBackground">
+    <bool>false</bool>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>Plot Settings</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>1</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents"/>
+  </widget>
+  <widget class="QDockWidget" name="potentialEnergyDock">
+   <property name="minimumSize">
+    <size>
+     <width>200</width>
+     <height>36</height>
+    </size>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>Potential Energy</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>1</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents_2"/>
+  </widget>
+  <widget class="QDockWidget" name="solutionSettingsDock">
+   <property name="minimumSize">
+    <size>
+     <width>200</width>
+     <height>36</height>
+    </size>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>Solution Settings</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents_3"/>
+  </widget>
+  <widget class="QDockWidget" name="displayQuantitiesDock">
+   <property name="minimumSize">
+    <size>
+     <width>200</width>
+     <height>36</height>
+    </size>
+   </property>
+   <property name="allowedAreas">
+    <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
+   </property>
+   <property name="windowTitle">
+    <string>Display Quantities</string>
+   </property>
+   <attribute name="dockWidgetArea">
+    <number>2</number>
+   </attribute>
+   <widget class="QWidget" name="dockWidgetContents_4"/>
+  </widget>
+  <action name="actionOpen">
+   <property name="text">
+    <string>Open</string>
+   </property>
+  </action>
+  <action name="actionRecent">
+   <property name="text">
+    <string>Recent</string>
+   </property>
+  </action>
+  <action name="actionSave">
+   <property name="text">
+    <string>Save</string>
+   </property>
+  </action>
+  <action name="actionSave_2">
+   <property name="text">
+    <string>Save</string>
+   </property>
+  </action>
  </widget>
  <resources/>
  <connections/>
