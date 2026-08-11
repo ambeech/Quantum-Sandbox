@@ -2,4 +2,4 @@
 name = "Quantum Sandbox"
 
 [tool.pyside6-project]
-files = ["custom_fn/general.py", "custom_fn/mainwindow.py", "main.py", "settings.json", "signal_slot/general.py", "signal_slot/mainwindow.py", "solvers/SolverTISE.py", "solvers/SolverTISE1D.py", "solvers/config/defaults.json", "solvers/config/options.json", "spike/ADI_2D_v1.py", "spike/ADI_2D_v2.py", "spike/CrankNicolson_1D.py", "spike/TISE_Matrix.py", "styles/styles.qss", "ui/mainwindow.ui", "ui/tdsemainwindow.ui", "ui/tise1Dwindow.ui", "ui/tisemainwindow.ui"]
+files = ["custom_fn/general.py", "custom_fn/mainwindow.py", "custom_fn/tise1Dwindow.py", "main.py", "settings.json", "signal_slot/general.py", "signal_slot/mainwindow.py", "solvers/SolverTISE.py", "solvers/SolverTISE1D.py", "solvers/config/defaults.json", "solvers/config/options.json", "spike/ADI_2D_v1.py", "spike/ADI_2D_v2.py", "spike/CrankNicolson_1D.py", "spike/TISE_Matrix.py", "styles/styles.qss", "ui/mainwindow.ui", "ui/tdsemainwindow.ui", "ui/tise1Dwindow.ui", "ui/tisemainwindow.ui"]
