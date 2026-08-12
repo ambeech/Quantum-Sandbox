@@ -5,6 +5,7 @@ from custom_fn.general import createAndResizeWindow, createAboutAppMsgBox, creat
 from signal_slot.general import showWindowOnButtonClick
 
 # connect all signals and slots for mainwindow
+# ALL SIGNAL-SLOT CONNECTIONS DEFINED BELOW MUST BE CALLED IN THIS METHOD
 def mainWindowConnectSigSlot(app, main_window):
     openAboutApp(main_window)
     openAboutQt(main_window)
