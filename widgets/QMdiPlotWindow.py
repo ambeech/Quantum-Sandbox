@@ -1,8 +1,10 @@
 # This Python file uses the following encoding: utf-8
-from PySide6.QtWidgets import QMdiSubWindow, QMdiArea, QWidget
-from PyQt6.QtCore import Qt
+from PySide6.QtWidgets import QMdiSubWindow, QMdiArea
+from PySide6.QtCore import Qt
 
 import pyqtgraph as pg
+
+from classes.PlotState import PlotState
 
 
 # MDI area subwindow that holds a plot object
@@ -17,6 +19,4 @@ class QMdiPlotWindow(QMdiSubWindow):
 
         # define plot widget and set it as the main widget of the subwindow
         self.plotWidget = pg.PlotWidget()
-        self.plotWidget
-
         self.setWidget(self.plotWidget)

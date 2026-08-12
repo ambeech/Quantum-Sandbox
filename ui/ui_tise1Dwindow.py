@@ -45,12 +45,6 @@ class Ui_MainWindow(object):
         self.plotsMDI.setViewMode(QMdiArea.ViewMode.SubWindowView)
         self.plotsMDI.setTabsClosable(True)
         self.plotsMDI.setTabsMovable(True)
-        self.wavefnPlot = QWidget()
-        self.wavefnPlot.setObjectName(u"wavefnPlot")
-        self.plotsMDI.addSubWindow(self.wavefnPlot)
-        self.enrgLdrPlot = QWidget()
-        self.enrgLdrPlot.setObjectName(u"enrgLdrPlot")
-        self.plotsMDI.addSubWindow(self.enrgLdrPlot)
 
         self.verticalLayout.addWidget(self.plotsMDI)
 
@@ -124,8 +118,6 @@ class Ui_MainWindow(object):
         self.actionRecent.setText(QCoreApplication.translate("MainWindow", u"Recent", None))
         self.actionSave.setText(QCoreApplication.translate("MainWindow", u"Save", None))
         self.actionSave_2.setText(QCoreApplication.translate("MainWindow", u"Save", None))
-        self.wavefnPlot.setWindowTitle(QCoreApplication.translate("MainWindow", u"Wavefunction Plot", None))
-        self.enrgLdrPlot.setWindowTitle(QCoreApplication.translate("MainWindow", u"Energy Ladder Plot", None))
         self.menuFile.setTitle(QCoreApplication.translate("MainWindow", u"File", None))
         self.menuEdit.setTitle(QCoreApplication.translate("MainWindow", u"Edit", None))
         self.menuView.setTitle(QCoreApplication.translate("MainWindow", u"View", None))

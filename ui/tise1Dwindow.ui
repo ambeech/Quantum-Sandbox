@@ -38,16 +38,6 @@
       <property name="tabsMovable">
        <bool>true</bool>
       </property>
-      <widget class="QWidget" name="wavefnPlot">
-       <property name="windowTitle">
-        <string>Wavefunction Plot</string>
-       </property>
-      </widget>
-      <widget class="QWidget" name="enrgLdrPlot">
-       <property name="windowTitle">
-        <string>Energy Ladder Plot</string>
-       </property>
-      </widget>
      </widget>
     </item>
    </layout>

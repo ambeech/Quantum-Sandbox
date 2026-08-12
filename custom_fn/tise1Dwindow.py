@@ -13,3 +13,7 @@ def setUpMDIArea(mdiArea):
     mdiArea.waveFnPlot = QMdiPlotWindow(mdiArea)
     mdiArea.eLadderPlot = QMdiPlotWindow(mdiArea)
     mdiArea.eLadderPlot.hide()
+
+    # set up default window configurations
+    mdiArea.waveFnPlot.setWindowTitle("Wavefunction Plot")
+    mdiArea.eLadderPlot.setWindowTitle("Energy Ladder Plot")
