@@ -3,6 +3,8 @@ from PySide6.QtWidgets import QPushButton, QMessageBox
 
 from widgets.AbstractUIFileWindow import AbstractUIFileWindow
 
+from widgets.TISE1DWindow import TISE1DWindow
+
 
 class MainWindow(AbstractUIFileWindow):
     def __init__(self, app, ui_name):
@@ -15,13 +17,13 @@ class MainWindow(AbstractUIFileWindow):
     def __connectSignalsAndSlots__(self):
         self.__openAboutApp__()
         self.__openAboutQt__()
-        # self.__openTise1D__()
+        self.__openTise1D__()
 
     # open about popup on corresponding button click
     def __openAboutApp__(self):
         button = self.window.findChild(QPushButton, "aboutAppButton")
         def createAboutAppMsgBox(window):
-            text = "FINISH"
+            text = "TODO"
             QMessageBox.about(window, "About Quantum Sandbox", text)
         button.clicked.connect(lambda : createAboutAppMsgBox(self.window))
 
@@ -32,11 +34,6 @@ class MainWindow(AbstractUIFileWindow):
 
     # open TISE 1D window on corresponding button click
     # MDI area is configured before the window is displayed
-    # TODO: FINISH WHEN TISE1DWINDOW CLASS IS CREATED
-    '''
     def __openTise1D__(self):
-        tise_1D_window = createAndResizeWindow(app, "tise1Dwindow")
-        mdi_area = tise_1D_window.findChild(QMdiArea, "plotsMDI")
-        setUpMDIArea(mdi_area)
-        showWindowOnButtonClick(main_window, tise_1D_window, "tise1DStartButton")
-    '''
+        tise_1D_window = TISE1DWindow(self.app, "tise1Dwindow")
+        self.__showOtherWindowOnButtonClick__(tise_1D_window, "tise1DStartButton")

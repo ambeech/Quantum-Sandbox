@@ -113,7 +113,7 @@ class Ui_MainWindow(object):
     # setupUi
 
     def retranslateUi(self, MainWindow):
-        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"MainWindow", None))
+        MainWindow.setWindowTitle(QCoreApplication.translate("MainWindow", u"Time-Independent Schrodinger Equation (1D)", None))
         self.actionOpen.setText(QCoreApplication.translate("MainWindow", u"Open", None))
         self.actionRecent.setText(QCoreApplication.translate("MainWindow", u"Recent", None))
         self.actionSave.setText(QCoreApplication.translate("MainWindow", u"Save", None))

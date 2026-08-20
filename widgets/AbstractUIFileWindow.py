@@ -1,6 +1,6 @@
 # This Python file uses the following encoding: utf-8
 import sys
-from abc import ABCMeta
+from abc import ABCMeta, abstractmethod
 import json
 
 from PySide6.QtCore import QFile, QIODevice
@@ -12,6 +12,15 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
     def __init__(self, app, ui_name):
         self.app = app
         self.ui_name = ui_name
+
+    # show window
+    def showWindow(self):
+        self.window.show()
+
+    @abstractmethod
+    def __connectSignalsAndSlots__(self):
+        while False:
+            yield None
 
     # initialize window given a ui file name
     def __initWindow__(self, window_file_name):
@@ -59,8 +68,4 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
     # show another window upon clicking a button
     def __showOtherWindowOnButtonClick__(self, windowToShow, buttonNameStr):
         button = self.window.findChild(QPushButton, buttonNameStr)
-        button.clicked.connect(lambda : self.showWindow(windowToShow))
-
-    # show window
-    def showWindow(self):
-        self.window.show()
+        button.clicked.connect(lambda : windowToShow.showWindow())
