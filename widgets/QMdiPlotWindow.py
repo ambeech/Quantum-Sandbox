@@ -9,8 +9,8 @@ from classes.PlotState import PlotState
 
 # MDI area subwindow that holds a plot object
 class QMdiPlotWindow(QMdiSubWindow):
-    def __init__(self, parent: QMdiArea, *args):
-        QMdiSubWindow.__init__(self, *args)
+    def __init__(self, parent: QMdiArea):
+        QMdiSubWindow.__init__(self)
 
         # MDI subwindow which contains the plot window (self); prevent subwindow from deleting when closed
         self.parentMdi = parent

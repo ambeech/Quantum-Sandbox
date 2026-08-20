@@ -17,6 +17,7 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
     def showWindow(self):
         self.window.show()
 
+    # child classes must have a method to connect their respective signals and slots
     @abstractmethod
     def __connectSignalsAndSlots__(self):
         while False:
