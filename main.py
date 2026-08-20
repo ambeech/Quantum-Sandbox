@@ -3,8 +3,7 @@ import sys
 
 from PySide6.QtWidgets import QApplication
 
-from custom_fn.general import createAndResizeWindow
-from signal_slot.mainwindow import mainWindowConnectSigSlot
+from widgets.MainWindow import MainWindow
 
 
 if __name__ == "__main__":
@@ -12,9 +11,8 @@ if __name__ == "__main__":
     app = QApplication(sys.argv)
 
     # create, configure, and show main window
-    main_window = createAndResizeWindow(app, "mainwindow")
-    mainWindowConnectSigSlot(app, main_window)
-    main_window.show()
+    main_window = MainWindow(app, "mainwindow")
+    main_window.showWindow()
 
     # exit application
     sys.exit(app.exec())
