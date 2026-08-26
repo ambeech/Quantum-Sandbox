@@ -20,3 +20,9 @@ class QMdiPlotWindow(QMdiSubWindow):
         # define plot widget and set it as the main widget of the subwindow
         self.plotWidget = pg.PlotWidget()
         self.setWidget(self.plotWidget)
+
+    # this needs to be in the MDI area, not the plot window
+    def resizeEvent(self, event):
+        mdiX = self.parentMdi.frameGeometry().width()
+        mdiY = self.parentMdi.frameGeometry().height()
+        self.plotWidget.setGeometry(1000, 1000, mdiX, mdiY)

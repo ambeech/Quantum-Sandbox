@@ -1039,7 +1039,7 @@ class Ui_TISEMainWindow(object):
         self.autoRange1d.clicked.connect(self.ymaxR.clear)
 
         self.tabDSelect.setCurrentIndex(0)
-        self.tabs1d.setCurrentIndex(0)
+        self.tabs1d.setCurrentIndex(1)
         self.tabs2d.setCurrentIndex(0)
 
 
