@@ -26,21 +26,7 @@
    <set>QMainWindow::DockOption::AllowNestedDocks|QMainWindow::DockOption::AllowTabbedDocks|QMainWindow::DockOption::AnimatedDocks</set>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QVBoxLayout" name="verticalLayout">
-    <item>
-     <widget class="QMdiArea" name="plotsMDI">
-      <property name="viewMode">
-       <enum>QMdiArea::ViewMode::SubWindowView</enum>
-      </property>
-      <property name="tabsClosable">
-       <bool>true</bool>
-      </property>
-      <property name="tabsMovable">
-       <bool>true</bool>
-      </property>
-     </widget>
-    </item>
-   </layout>
+   <layout class="QVBoxLayout" name="verticalLayout"/>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -329,7 +315,7 @@
           <x>0</x>
           <y>0</y>
           <width>248</width>
-          <height>352</height>
+          <height>256</height>
          </rect>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_11">
@@ -445,7 +431,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>269</width>
+          <width>180</width>
           <height>285</height>
          </rect>
         </property>
@@ -455,7 +441,7 @@ V(x) =</string>
     </layout>
    </widget>
   </widget>
-  <widget class="QDockWidget" name="displayQuantitiesDock">
+  <widget class="QDockWidget" name="displaySolutionsDock">
    <property name="minimumSize">
     <size>
      <width>200</width>
@@ -466,7 +452,7 @@ V(x) =</string>
     <set>Qt::DockWidgetArea::LeftDockWidgetArea|Qt::DockWidgetArea::RightDockWidgetArea</set>
    </property>
    <property name="windowTitle">
-    <string>Display Quantities</string>
+    <string>Display Solutions</string>
    </property>
    <attribute name="dockWidgetArea">
     <number>2</number>
@@ -474,7 +460,7 @@ V(x) =</string>
    <widget class="QWidget" name="dockWidgetContents_4">
     <layout class="QVBoxLayout" name="verticalLayout_6">
      <item>
-      <widget class="QScrollArea" name="displayQuantitiesScrollArea">
+      <widget class="QScrollArea" name="displaySolutionsScrollArea">
        <property name="widgetResizable">
         <bool>true</bool>
        </property>
@@ -483,7 +469,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>269</width>
+          <width>180</width>
           <height>285</height>
          </rect>
         </property>

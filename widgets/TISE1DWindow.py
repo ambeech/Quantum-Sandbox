@@ -1,9 +1,10 @@
 # This Python file uses the following encoding: utf-8
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QMdiArea, QTabWidget
+from PySide6.QtWidgets import QTabWidget
 
 from widgets.AbstractUIFileWindow import AbstractUIFileWindow
-from widgets.QMdiPlotWindow import QMdiPlotWindow
+from widgets.MdiPlotArea import MdiPlotArea
+#from widgets.MdiPlotWindow import MdiPlotWindow
 
 
 class TISE1DWindow(AbstractUIFileWindow):
@@ -27,14 +28,6 @@ class TISE1DWindow(AbstractUIFileWindow):
 
     # set up MDI area contents
     def __setupMDIArea__(self):
-        # access the MDI area from the ui file
-        self.mdiArea = self.window.findChild(QMdiArea, "plotsMDI")
-
-        # create the wavefunction plot and energy ladder plot; hide the energy ladder plot by default
-        self.mdiArea.waveFnPlot = QMdiPlotWindow(self.mdiArea)
-        self.mdiArea.eLadderPlot = QMdiPlotWindow(self.mdiArea)
-        self.mdiArea.eLadderPlot.hide()
-
-        # set up default window configurations
-        self.mdiArea.waveFnPlot.setWindowTitle("Wavefunction Plot")
-        self.mdiArea.eLadderPlot.setWindowTitle("Energy Ladder Plot")
+        # create the MDIPlotArea and set as the central widget
+        self.mdiArea = MdiPlotArea()
+        self.window.setCentralWidget(self.mdiArea)

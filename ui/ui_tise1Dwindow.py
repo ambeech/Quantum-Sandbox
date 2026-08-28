@@ -18,9 +18,9 @@ from PySide6.QtGui import (QAction, QBrush, QColor, QConicalGradient,
     QTransform)
 from PySide6.QtWidgets import (QApplication, QCheckBox, QDockWidget, QFormLayout,
     QLabel, QLayout, QLineEdit, QMainWindow,
-    QMdiArea, QMenu, QMenuBar, QPlainTextEdit,
-    QPushButton, QScrollArea, QSizePolicy, QSpacerItem,
-    QStatusBar, QVBoxLayout, QWidget)
+    QMenu, QMenuBar, QPlainTextEdit, QPushButton,
+    QScrollArea, QSizePolicy, QSpacerItem, QStatusBar,
+    QVBoxLayout, QWidget)
 
 class Ui_MainWindow(object):
     def setupUi(self, MainWindow):
@@ -42,14 +42,6 @@ class Ui_MainWindow(object):
         self.centralwidget.setObjectName(u"centralwidget")
         self.verticalLayout = QVBoxLayout(self.centralwidget)
         self.verticalLayout.setObjectName(u"verticalLayout")
-        self.plotsMDI = QMdiArea(self.centralwidget)
-        self.plotsMDI.setObjectName(u"plotsMDI")
-        self.plotsMDI.setViewMode(QMdiArea.ViewMode.SubWindowView)
-        self.plotsMDI.setTabsClosable(True)
-        self.plotsMDI.setTabsMovable(True)
-
-        self.verticalLayout.addWidget(self.plotsMDI)
-
         MainWindow.setCentralWidget(self.centralwidget)
         self.menubar = QMenuBar(MainWindow)
         self.menubar.setObjectName(u"menubar")
@@ -227,7 +219,7 @@ class Ui_MainWindow(object):
         self.potentialEnergyScrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents_2 = QWidget()
         self.scrollAreaWidgetContents_2.setObjectName(u"scrollAreaWidgetContents_2")
-        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 248, 352))
+        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 248, 256))
         self.verticalLayout_11 = QVBoxLayout(self.scrollAreaWidgetContents_2)
         self.verticalLayout_11.setObjectName(u"verticalLayout_11")
         self.verticalLayout_10 = QVBoxLayout()
@@ -296,33 +288,33 @@ class Ui_MainWindow(object):
         self.solutionSettingsScrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents_3 = QWidget()
         self.scrollAreaWidgetContents_3.setObjectName(u"scrollAreaWidgetContents_3")
-        self.scrollAreaWidgetContents_3.setGeometry(QRect(0, 0, 269, 285))
+        self.scrollAreaWidgetContents_3.setGeometry(QRect(0, 0, 180, 285))
         self.solutionSettingsScrollArea.setWidget(self.scrollAreaWidgetContents_3)
 
         self.verticalLayout_5.addWidget(self.solutionSettingsScrollArea)
 
         self.solutionSettingsDock.setWidget(self.dockWidgetContents_3)
         MainWindow.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.solutionSettingsDock)
-        self.displayQuantitiesDock = QDockWidget(MainWindow)
-        self.displayQuantitiesDock.setObjectName(u"displayQuantitiesDock")
-        self.displayQuantitiesDock.setMinimumSize(QSize(200, 108))
-        self.displayQuantitiesDock.setAllowedAreas(Qt.DockWidgetArea.LeftDockWidgetArea|Qt.DockWidgetArea.RightDockWidgetArea)
+        self.displaySolutionsDock = QDockWidget(MainWindow)
+        self.displaySolutionsDock.setObjectName(u"displaySolutionsDock")
+        self.displaySolutionsDock.setMinimumSize(QSize(200, 108))
+        self.displaySolutionsDock.setAllowedAreas(Qt.DockWidgetArea.LeftDockWidgetArea|Qt.DockWidgetArea.RightDockWidgetArea)
         self.dockWidgetContents_4 = QWidget()
         self.dockWidgetContents_4.setObjectName(u"dockWidgetContents_4")
         self.verticalLayout_6 = QVBoxLayout(self.dockWidgetContents_4)
         self.verticalLayout_6.setObjectName(u"verticalLayout_6")
-        self.displayQuantitiesScrollArea = QScrollArea(self.dockWidgetContents_4)
-        self.displayQuantitiesScrollArea.setObjectName(u"displayQuantitiesScrollArea")
-        self.displayQuantitiesScrollArea.setWidgetResizable(True)
+        self.displaySolutionsScrollArea = QScrollArea(self.dockWidgetContents_4)
+        self.displaySolutionsScrollArea.setObjectName(u"displaySolutionsScrollArea")
+        self.displaySolutionsScrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents_4 = QWidget()
         self.scrollAreaWidgetContents_4.setObjectName(u"scrollAreaWidgetContents_4")
-        self.scrollAreaWidgetContents_4.setGeometry(QRect(0, 0, 269, 285))
-        self.displayQuantitiesScrollArea.setWidget(self.scrollAreaWidgetContents_4)
+        self.scrollAreaWidgetContents_4.setGeometry(QRect(0, 0, 180, 285))
+        self.displaySolutionsScrollArea.setWidget(self.scrollAreaWidgetContents_4)
 
-        self.verticalLayout_6.addWidget(self.displayQuantitiesScrollArea)
+        self.verticalLayout_6.addWidget(self.displaySolutionsScrollArea)
 
-        self.displayQuantitiesDock.setWidget(self.dockWidgetContents_4)
-        MainWindow.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.displayQuantitiesDock)
+        self.displaySolutionsDock.setWidget(self.dockWidgetContents_4)
+        MainWindow.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.displaySolutionsDock)
 
         self.menubar.addAction(self.menuFile.menuAction())
         self.menubar.addAction(self.menuEdit.menuAction())
@@ -370,6 +362,6 @@ class Ui_MainWindow(object):
         self.pushButton_2.setText(QCoreApplication.translate("MainWindow", u"Syntax Information", None))
         self.pushButton_3.setText(QCoreApplication.translate("MainWindow", u"Define a Custom Function", None))
         self.solutionSettingsDock.setWindowTitle(QCoreApplication.translate("MainWindow", u"Solution Settings", None))
-        self.displayQuantitiesDock.setWindowTitle(QCoreApplication.translate("MainWindow", u"Display Quantities", None))
+        self.displaySolutionsDock.setWindowTitle(QCoreApplication.translate("MainWindow", u"Display Solutions", None))
     # retranslateUi
 

@@ -36,7 +36,7 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
             print(loader.errorString())
             sys.exit(-1)
 
-    # create mainwindow from ui file and set size and position
+    # create mainwindow from ui file and set size and position based on settings.json
     def __createAndResizeWindow__(self):
         self.__initWindow__("ui/" + self.ui_name + ".ui")
 
