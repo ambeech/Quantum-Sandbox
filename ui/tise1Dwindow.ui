@@ -55,11 +55,31 @@
     <property name="title">
      <string>View</string>
     </property>
+    <widget class="QMenu" name="menuView_Fullscreen">
+     <property name="title">
+      <string>View Fullscreen</string>
+     </property>
+     <addaction name="actionWavefunction_Plot_2"/>
+     <addaction name="actionEnergy_Ladder_Plot_2"/>
+     <addaction name="actionEnergy_vs_Parameter_Plot_2"/>
+     <addaction name="actionAll_Plots"/>
+    </widget>
+    <addaction name="actionWavefunction_Plot"/>
+    <addaction name="actionEnergy_Ladder_Plot"/>
+    <addaction name="actionEnergy_vs_Parameter_Plot"/>
+    <addaction name="separator"/>
+    <addaction name="actionPlot_Settings_Dock"/>
+    <addaction name="actionPotential_Energy_Dock"/>
+    <addaction name="actionSolution_Settings_Dock"/>
+    <addaction name="actionDisplay_Solutions_Dock"/>
+    <addaction name="separator"/>
+    <addaction name="menuView_Fullscreen"/>
    </widget>
    <widget class="QMenu" name="menuHelp">
     <property name="title">
      <string>Help</string>
     </property>
+    <addaction name="actionHow_to_Use_This_Module"/>
    </widget>
    <addaction name="menuFile"/>
    <addaction name="menuEdit"/>
@@ -123,91 +143,91 @@
               <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
              <item row="0" column="0">
-              <widget class="QLabel" name="label">
+              <widget class="QLabel" name="xMinLabel">
                <property name="text">
                 <string>x Min.</string>
                </property>
               </widget>
              </item>
              <item row="1" column="0">
-              <widget class="QLabel" name="label_2">
+              <widget class="QLabel" name="xMaxLabel">
                <property name="text">
                 <string>x Max.</string>
                </property>
               </widget>
              </item>
              <item row="2" column="0">
-              <widget class="QLabel" name="label_3">
+              <widget class="QLabel" name="VMinLabel">
                <property name="text">
                 <string>V Min.</string>
                </property>
               </widget>
              </item>
              <item row="3" column="0">
-              <widget class="QLabel" name="label_4">
+              <widget class="QLabel" name="VMaxLabel">
                <property name="text">
                 <string>V Max.</string>
                </property>
               </widget>
              </item>
              <item row="4" column="0">
-              <widget class="QLabel" name="label_5">
+              <widget class="QLabel" name="SolnMinLabel">
                <property name="text">
                 <string>Soln. Min.</string>
                </property>
               </widget>
              </item>
              <item row="5" column="0">
-              <widget class="QLabel" name="label_6">
+              <widget class="QLabel" name="SolnMaxLabel">
                <property name="text">
                 <string>Soln. Max.</string>
                </property>
               </widget>
              </item>
              <item row="6" column="0" colspan="2">
-              <widget class="QPushButton" name="pushButton">
+              <widget class="QPushButton" name="autoRangePushButton">
                <property name="text">
                 <string>Auto Range</string>
                </property>
               </widget>
              </item>
              <item row="0" column="1">
-              <widget class="QLineEdit" name="lineEdit">
+              <widget class="QLineEdit" name="xMinLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item row="1" column="1">
-              <widget class="QLineEdit" name="lineEdit_2">
+              <widget class="QLineEdit" name="xMaxLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item row="2" column="1">
-              <widget class="QLineEdit" name="lineEdit_3">
+              <widget class="QLineEdit" name="VMinLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item row="3" column="1">
-              <widget class="QLineEdit" name="lineEdit_4">
+              <widget class="QLineEdit" name="VMaxLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item row="4" column="1">
-              <widget class="QLineEdit" name="lineEdit_5">
+              <widget class="QLineEdit" name="solnMinLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
               </widget>
              </item>
              <item row="5" column="1">
-              <widget class="QLineEdit" name="lineEdit_6">
+              <widget class="QLineEdit" name="solnMaxLineEdit">
                <property name="alignment">
                 <set>Qt::AlignmentFlag::AlignCenter</set>
                </property>
@@ -216,49 +236,49 @@
             </layout>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_4">
+            <widget class="QCheckBox" name="showGridCheckBox">
              <property name="text">
               <string>Show Grid</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox">
+            <widget class="QCheckBox" name="showAxesCheckBox">
              <property name="text">
               <string>Show Axes</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_3">
+            <widget class="QCheckBox" name="showAxisLabelsCheckBox">
              <property name="text">
               <string>Show Axis Labels</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_5">
+            <widget class="QCheckBox" name="showXTicksCheckBox">
              <property name="text">
               <string>Show x Ticks</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_7">
+            <widget class="QCheckBox" name="showVTicksCheckBox">
              <property name="text">
               <string>Show V Ticks</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_6">
+            <widget class="QCheckBox" name="showSolnTicksCheckBox">
              <property name="text">
               <string>Show Soln. Ticks</string>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QCheckBox" name="checkBox_2">
+            <widget class="QCheckBox" name="showLegendCheckBox">
              <property name="text">
               <string>Show Legend</string>
              </property>
@@ -324,7 +344,7 @@
            <item>
             <layout class="QVBoxLayout" name="verticalLayout_8">
              <item>
-              <widget class="QLabel" name="label_7">
+              <widget class="QLabel" name="VFunctionLabel">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Preferred" vsizetype="Maximum">
                  <horstretch>0</horstretch>
@@ -341,7 +361,7 @@ V(x) =</string>
               </widget>
              </item>
              <item>
-              <widget class="QPlainTextEdit" name="plainTextEdit">
+              <widget class="QPlainTextEdit" name="VFunctionTextEdit">
                <property name="sizePolicy">
                 <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
                  <horstretch>0</horstretch>
@@ -366,7 +386,7 @@ V(x) =</string>
               </widget>
              </item>
              <item>
-              <widget class="QPushButton" name="pushButton_2">
+              <widget class="QPushButton" name="syntaxInfoPushButton">
                <property name="text">
                 <string>Syntax Information</string>
                </property>
@@ -375,7 +395,7 @@ V(x) =</string>
             </layout>
            </item>
            <item>
-            <widget class="QPushButton" name="pushButton_3">
+            <widget class="QPushButton" name="defCustomFnPushButton">
              <property name="text">
               <string>Define a Custom Function</string>
              </property>
@@ -431,7 +451,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>180</width>
+          <width>211</width>
           <height>285</height>
          </rect>
         </property>
@@ -469,7 +489,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>180</width>
+          <width>211</width>
           <height>285</height>
          </rect>
         </property>
@@ -497,6 +517,86 @@ V(x) =</string>
   <action name="actionSave_2">
    <property name="text">
     <string>Save</string>
+   </property>
+  </action>
+  <action name="actionWavefunction_Plot">
+   <property name="text">
+    <string>Wavefunction Plot</string>
+   </property>
+  </action>
+  <action name="actionEnergy_Ladder_Plot">
+   <property name="text">
+    <string>Energy Ladder Plot</string>
+   </property>
+  </action>
+  <action name="actionEnergy_vs_Parameter_Plot">
+   <property name="text">
+    <string>Energy vs. Parameter Plot</string>
+   </property>
+  </action>
+  <action name="actionPlot_Settings_Dock">
+   <property name="text">
+    <string>Plot Settings Dock</string>
+   </property>
+  </action>
+  <action name="actionPotential_Energy_Dock">
+   <property name="text">
+    <string>Potential Energy Dock</string>
+   </property>
+  </action>
+  <action name="actionSolution_Settings_Dock">
+   <property name="text">
+    <string>Solution Settings Dock</string>
+   </property>
+  </action>
+  <action name="actionFullscreen_Wavefunction_Plot">
+   <property name="text">
+    <string>Fullscreen Wavefunction Plot</string>
+   </property>
+  </action>
+  <action name="actionFullscreen_Energy_Ladder_Plot">
+   <property name="text">
+    <string>Fullscreen Energy Ladder Plot</string>
+   </property>
+  </action>
+  <action name="actionFullscreen_Energy_vs_Parameter_Plot">
+   <property name="text">
+    <string>Fullscreen Energy vs. Parameter Plot</string>
+   </property>
+  </action>
+  <action name="actionDisplay_Solutions_Dock">
+   <property name="text">
+    <string>Display Solutions Dock</string>
+   </property>
+  </action>
+  <action name="actionWavefunction_Plot_2">
+   <property name="text">
+    <string>Wavefunction Plot</string>
+   </property>
+  </action>
+  <action name="actionEnergy_Ladder_Plot_2">
+   <property name="text">
+    <string>Energy Ladder Plot</string>
+   </property>
+  </action>
+  <action name="actionEnergy_vs_Parameter_Plot_2">
+   <property name="text">
+    <string>Energy vs. Parameter Plot</string>
+   </property>
+  </action>
+  <action name="actionAll">
+   <property name="text">
+    <string>All</string>
+   </property>
+  </action>
+  <action name="actionAll_Plots">
+   <property name="text">
+    <string>All Plots</string>
+   </property>
+  </action>
+  <action name="actionHow_to_Use_This_Module">
+   <property name="text">
+    <string>How to Use This Module</string>
    </property>
   </action>
  </widget>

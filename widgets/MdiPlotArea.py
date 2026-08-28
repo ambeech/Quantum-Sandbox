@@ -1,5 +1,5 @@
 # This Python file uses the following encoding: utf-8
-from PySide6.QtWidgets import QMdiArea, QMdiSubWindow
+from PySide6.QtWidgets import QMdiArea
 
 from widgets.MdiPlotWindow import MdiPlotWindow
 
