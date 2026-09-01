@@ -5,7 +5,6 @@ import json
 
 from PySide6.QtCore import QFile, QIODevice
 from PySide6.QtUiTools import QUiLoader
-from PySide6.QtWidgets import QPushButton
 
 
 class AbstractUIFileWindow(metaclass = ABCMeta):
@@ -17,7 +16,13 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
     def showWindow(self):
         self.window.show()
 
-    # child classes must have a method to connect their respective signals and slots
+    # implementations must have a method to locate child widgets from UI file
+    @abstractmethod
+    def __getChildWidgets__(self):
+        while False:
+            yield None
+
+    # implementations must have a method to connect their respective signals and slots
     @abstractmethod
     def __connectSignalsAndSlots__(self):
         while False:
@@ -68,5 +73,8 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
 
     # show another window upon clicking a button
     def __showOtherWindowOnButtonClick__(self, windowToShow, buttonNameStr):
-        button = self.window.findChild(QPushButton, buttonNameStr)
-        button.clicked.connect(lambda : windowToShow.showWindow())
+        if (buttonNameStr in self.widget_dict):
+            self.widget_dict[buttonNameStr].clicked.connect(lambda : windowToShow.showWindow())
+        else:
+            raise KeyError(f"Widget named {buttonNameStr} not found in widget dictionary.")
+        return

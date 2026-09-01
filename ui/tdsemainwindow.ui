@@ -342,8 +342,8 @@ Equation
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>145</width>
-                      <height>112</height>
+                      <width>149</width>
+                      <height>128</height>
                      </rect>
                     </property>
                    </widget>
@@ -990,8 +990,8 @@ Ratio</string>
                      <rect>
                       <x>0</x>
                       <y>0</y>
-                      <width>16</width>
-                      <height>16</height>
+                      <width>98</width>
+                      <height>28</height>
                      </rect>
                     </property>
                    </widget>
