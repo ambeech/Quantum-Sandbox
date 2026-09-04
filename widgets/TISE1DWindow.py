@@ -6,19 +6,21 @@ from widgets.AbstractUIFileWindow import AbstractUIFileWindow
 from widgets.MdiPlotArea import MdiPlotArea
 #from widgets.MdiPlotWindow import MdiPlotWindow
 
+from classes.PlotState import PlotState
+
 
 class TISE1DWindow(AbstractUIFileWindow):
     def __init__(self, app, ui_name):
         super().__init__(app, ui_name)
-        self.__createAndResizeWindow__()
-        self.__setupDockArea__(leftDockScale = 1, rightDockScale = 1, centralWidgetScale = 2)
-        self.__setupMDIArea__()
-        self.__getChildWidgets__()
-        self.__connectSignalsAndSlots__()
+        self._createAndResizeWindow()
+        self._setupDockArea(leftDockScale = 1, rightDockScale = 1, centralWidgetScale = 2)
+        self._setupMDIArea()
+        self._getChildWidgets()
+        self._connectSignalsAndSlots()
         return
 
     # fetch the window's child widgets and assign variable names
-    def __getChildWidgets__(self):
+    def _getChildWidgets(self):
         self.widget_dict = dict()
         self.widget_dict["xMinLineEdit"] = self.window.findChild(QLineEdit, "xMinLineEdit")
         self.widget_dict["xMaxLineEdit"] = self.window.findChild(QLineEdit, "xMaxLineEdit")
@@ -39,43 +41,48 @@ class TISE1DWindow(AbstractUIFileWindow):
 
     # connect all signals and slots for TISE1DWindow
     # ALL SIGNALS AND SLOTS DEFINED IN THIS CLASS MUST BE ADDED TO THIS METHOD IN ORDER TO BE CONNECTED
-    def __connectSignalsAndSlots__(self):
-        self.__setXMin__()
-        self.__setXMax__()
-        self.__setVMin__()
-        self.__setVMax__()
-        self.__setSolnMin__()
-        self.__setSolnMax__()
+    def _connectSignalsAndSlots(self):
+        self._setXMin()
+        self._setXMax()
+        self._setVMin()
+        self._setVMax()
+        self._setSolnMin()
+        self._setSolnMax()
         return
 
-    def __setXMin__(self):
+    def _setXMin(self):
+        def signal():
+            # TODO
+            # self.mdiArea.wavefnWindow
+            return
         self.widget_dict["xMinLineEdit"].textChanged.connect(lambda : print("Hello"))
         return
 
-    def __setXMax__(self):
+    def _setXMax(self):
         return
 
-    def __setVMin__(self):
+    def _setVMin(self):
         return
 
-    def __setVMax__(self):
+    def _setVMax(self):
         return
 
-    def __setSolnMin__(self):
+    def _setSolnMin(self):
         return
 
-    def __setSolnMax__(self):
+    def _setSolnMax(self):
         return
 
     # set up dock area (pass proportions of the dock area and central widget area as arguments)
     # TODO
-    def __setupDockArea__(self, leftDockScale, rightDockScale, centralWidgetScale):
+    def _setupDockArea(self, leftDockScale, rightDockScale, centralWidgetScale):
         # set position of tabs in dock areas, when QDockWidgets are in tabbed mode
         self.window.setTabPosition(Qt.LeftDockWidgetArea | Qt.RightDockWidgetArea, QTabWidget.TabPosition.North)
         return
 
     # set up MDI area contents
-    def __setupMDIArea__(self):
+    # TODO (?)
+    def _setupMDIArea(self):
         # create the MDIPlotArea and set as the central widget
         self.mdiArea = MdiPlotArea()
         self.window.setCentralWidget(self.mdiArea)

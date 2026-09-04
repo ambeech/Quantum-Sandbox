@@ -279,7 +279,7 @@ class Ui_TDSEMainWindow(object):
         self.scrollArea.setWidgetResizable(True)
         self.scrollAreaWidgetContents = QWidget()
         self.scrollAreaWidgetContents.setObjectName(u"scrollAreaWidgetContents")
-        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 145, 112))
+        self.scrollAreaWidgetContents.setGeometry(QRect(0, 0, 149, 128))
         self.scrollArea.setWidget(self.scrollAreaWidgetContents)
 
         self.horizontalLayout_3.addWidget(self.scrollArea)
@@ -762,7 +762,7 @@ class Ui_TDSEMainWindow(object):
         self.scrollArea_2.setWidgetResizable(True)
         self.scrollAreaWidgetContents_2 = QWidget()
         self.scrollAreaWidgetContents_2.setObjectName(u"scrollAreaWidgetContents_2")
-        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 16, 16))
+        self.scrollAreaWidgetContents_2.setGeometry(QRect(0, 0, 98, 28))
         self.scrollArea_2.setWidget(self.scrollAreaWidgetContents_2)
 
         self.horizontalLayout_7.addWidget(self.scrollArea_2)

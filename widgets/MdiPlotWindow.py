@@ -1,7 +1,5 @@
 # This Python file uses the following encoding: utf-8
-import sympy as sp
-
-from PySide6.QtWidgets import QMdiSubWindow, QMdiArea
+from PySide6.QtWidgets import QMdiSubWindow
 from PySide6.QtCore import Qt
 
 import pyqtgraph as pg
@@ -16,5 +14,11 @@ class MdiPlotWindow(QMdiSubWindow):
 
         # MDI subwindow which contains the plot window; prevent subwindow from deleting when closed
         self.setAttribute(Qt.WA_DeleteOnClose, False)
-        self.plotWidget = pg.PlotWidget()
-        self.setWidget(self.plotWidget)
+
+        # add GraphicsLayoutWidget
+        self.graphicsLayoutWidget = pg.GraphicsLayoutWidget()
+        self.setWidget(self.graphicsLayoutWidget)
+
+        # enable antialiasing
+        pg.setConfigOptions(antialias = True)
+        return

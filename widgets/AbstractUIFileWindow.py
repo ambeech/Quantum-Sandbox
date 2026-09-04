@@ -18,18 +18,18 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
 
     # implementations must have a method to locate child widgets from UI file
     @abstractmethod
-    def __getChildWidgets__(self):
+    def _getChildWidgets(self):
         while False:
             yield None
 
     # implementations must have a method to connect their respective signals and slots
     @abstractmethod
-    def __connectSignalsAndSlots__(self):
+    def _connectSignalsAndSlots(self):
         while False:
             yield None
 
     # initialize window given a ui file name
-    def __initWindow__(self, window_file_name):
+    def _initWindow(self, window_file_name):
         window_file = QFile(window_file_name)
         if not window_file.open(QIODevice.ReadOnly):
             print(f"Cannot open {window_file}: ")
@@ -42,8 +42,8 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
             sys.exit(-1)
 
     # create mainwindow from ui file and set size and position based on settings.json
-    def __createAndResizeWindow__(self):
-        self.__initWindow__("ui/" + self.ui_name + ".ui")
+    def _createAndResizeWindow(self):
+        self._initWindow("ui/" + self.ui_name + ".ui")
 
         with open("settings.json", 'r') as file:
             json_str = file.read()
@@ -72,7 +72,7 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
         self.window.setMinimumSize(mw_wnd, mh_wnd)
 
     # show another window upon clicking a button
-    def __showOtherWindowOnButtonClick__(self, windowToShow, buttonNameStr):
+    def _showOtherWindowOnButtonClick(self, windowToShow, buttonNameStr):
         if (buttonNameStr in self.widget_dict):
             self.widget_dict[buttonNameStr].clicked.connect(lambda : windowToShow.showWindow())
         else:
