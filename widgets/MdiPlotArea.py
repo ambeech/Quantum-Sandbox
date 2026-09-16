@@ -1,5 +1,5 @@
 # This Python file uses the following encoding: utf-8
-from PySide6.QtWidgets import QMdiArea
+from PySide6.QtWidgets import QMdiArea, QMdiSubWindow
 
 from widgets.MdiPlotWindow import MdiPlotWindow
 
@@ -10,22 +10,29 @@ class MdiPlotArea(QMdiArea):
     def __init__(self):
         super().__init__()
         self.numWindows = 0
-        self.plotsInSeparateWindows = True # TODO: Configure this in settings.json
         self.windows = dict()
         self.plotItems = dict()
-        self._initWavefnPlotItem()
-        self._initEnrgLddrPlotItem()
+        self.plotsInSeparateWindows = True # TODO: Configure this in settings.json
+        self._initPlotsSeparateWindows() if self.plotsInSeparateWindows else self._initPlotsSameWindow()
+        #self._initWavefnPlotItem()
+        #self._initEnrgLddrPlotItem()
 
         '''
         self._initWavefnWindow()
         self._initEnrgLddrWindow()
         '''
 
-    # define pg.PlotItem and configure potential energy and eigenfunction axes
-    # TODO
-    def _initWavefnPlotItem(self):
-        # add plot item
-        self.plotItems["wavefnPlotItem"] = pg.PlotItem(title = "Wavefunction Plot")
+    # window and plot item should be initialized in the same function, since it seems the plot item needs to be in a window to get the scene()
+    # make one function for plots in separate windows
+    # make one more function for plots in the same window
+    def _initPlotsSeparateWindows(self):
+        # create the window
+        self.addSubWindow(QMdiSubWindow())
+        self.windows["wavefnWindow"] = self.subWindowList()[0]
+        self.windows["wavefnWindow"].setWidget(pg.GraphicsLayoutWidget(show = True, title = "Wavefunction Plot"))
+
+        # add the wavefunction plot
+        self.plotItems["wavefnPlotItem"] = self.windows["wavefnWindow"].widget().addPlot()
         self.plotItems["wavefnPlotItem"].setLabel("bottom", "Position")
         self.plotItems["wavefnPlotItem"].setLabel("left", "Potential Energy")
 
@@ -37,7 +44,7 @@ class MdiPlotArea(QMdiArea):
         # plotting on potential energy axis involves calling plot() from self.plotItems["wavefnPlotItem"]
         # plotting on eigenfunction axis involves defining a pg.PlotCurveItem(), then calling eigfnVB.addItem(), with the PlotCurveItem as an argument
         eigfnVB = pg.ViewBox()
-        self.plotItems["wavefnPlotItem"].scene().addItem(eigfnVB)
+        self.plotItems["wavefnPlotItem"].scene().addItem(eigfnVB) # TODO: scene returns NoneType when not in a pg.GraphicsLayoutWidget =======================================================================
         self.plotItems["wavefnPlotItem"].getAxis("right").linkToView(eigfnVB)
         eigfnVB.setXLink(self.plotItems["wavefnPlotItem"])
 
@@ -45,10 +52,15 @@ class MdiPlotArea(QMdiArea):
         def updateViews():
             eigfnVB.setGeometry(self.plotItems["wavefnPlotItem"].vb.sceneBoundingRect())
             eigfnVB.linkedViewChanged(self.plotItems["wavefnPlotItem"].vb, eigfnVB.XAxis)
-        self.plotItems["wavefnPlotItem"].vb.sigResized.connect(updateViews())
+        self.plotItems["wavefnPlotItem"].vb.sigResized.connect(updateViews)
         updateViews()
         return
 
+    def _initPlotsSameWindow(self):
+
+        return
+
+    '''
     # define pg.PlotItem for energy ladder
     # TODO
     def _initEnrgLddrPlotItem(self):
@@ -67,6 +79,7 @@ class MdiPlotArea(QMdiArea):
         else:
             raise TypeError(f"Value {self.plotsInSeparateWindows} must be assigned a boolean value.")
         return
+    '''
 
     # move plots to separate windows
     # TODO
@@ -86,16 +99,6 @@ class MdiPlotArea(QMdiArea):
         self.windows.clear()
         return
 
-    # create and configure the wavefunction plot window
-    '''
-    def _initWavefnWindow(self):
-        self.addSubWindow(MdiPlotWindow())
-        self.wavefnWindow = self.subWindowList()[0]
-        self.wavefnWindow.setWindowTitle("Wavefunction Plot")
-        mdiXLen = self.frameGeometry().width()
-        mdiYLen = self.frameGeometry().height()
-        self.wavefnWindow.setGeometry(0, 0, mdiXLen, mdiYLen)
-    '''
 
     def addWindow(self):
         self.addSubWindow(MdiPlotWindow())
@@ -107,21 +110,8 @@ class MdiPlotArea(QMdiArea):
         self.numWindows = self.numWindows - 1
     '''
 
-    # create and configure the energy ladder plot window (hidden by default)
-    '''
-    def _initEnrgLddrWindow(self):
-        self.addSubWindow(MdiPlotWindow())
-        self.enrgLddrWindow = self.subWindowList()[1]
-        self.enrgLddrWindow.hide()
-        self.enrgLddrWindow.setWindowTitle("Energy Ladder Plot")
-        mdiXLen = self.frameGeometry().width()
-        mdiYLen = self.frameGeometry().height()
-        self.enrgLddrWindow.setGeometry(0, 0, mdiXLen, mdiYLen)
-    '''
-
     # called automatically when widget is resized
     def resizeEvent(self, event):
         mdiXLen = self.frameGeometry().width()
         mdiYLen = self.frameGeometry().height()
-        self.wavefnWindow.setGeometry(0, 0, mdiXLen, mdiYLen)
-        self.enrgLddrWindow.setGeometry(0, 0, mdiXLen, mdiYLen)
+        self.windows["wavefnWindow"].setGeometry(0, 0, mdiXLen, mdiYLen)
