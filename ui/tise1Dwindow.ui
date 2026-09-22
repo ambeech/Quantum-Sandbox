@@ -130,9 +130,9 @@
         <property name="geometry">
          <rect>
           <x>0</x>
-          <y>0</y>
+          <y>-193</y>
           <width>234</width>
-          <height>449</height>
+          <height>507</height>
          </rect>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_7">
@@ -284,6 +284,20 @@
             <widget class="QCheckBox" name="showSolnTicksCheckBox">
              <property name="text">
               <string>Show Soln. Ticks</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="showBoldVZeroLineCheckBox">
+             <property name="text">
+              <string>Show Bold V Zero-Line</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="showBoldSolnZeroLineCheckBox">
+             <property name="text">
+              <string>Show Bold Soln. Zero-Line</string>
              </property>
             </widget>
            </item>
@@ -516,7 +530,7 @@ V(x) =</string>
   </action>
   <action name="actionRecent">
    <property name="text">
-    <string>Recent</string>
+    <string>Open Recent</string>
    </property>
   </action>
   <action name="actionSave">
@@ -530,31 +544,61 @@ V(x) =</string>
    </property>
   </action>
   <action name="actionWavefunction_Plot">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Wavefunction Plot</string>
    </property>
   </action>
   <action name="actionEnergy_Ladder_Plot">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Energy Ladder Plot</string>
    </property>
   </action>
   <action name="actionEnergy_vs_Parameter_Plot">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Energy vs. Parameter Plot</string>
    </property>
   </action>
   <action name="actionPlot_Settings_Dock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Plot Settings Dock</string>
    </property>
   </action>
   <action name="actionPotential_Energy_Dock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Potential Energy Dock</string>
    </property>
   </action>
   <action name="actionSolution_Settings_Dock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Solution Settings Dock</string>
    </property>
@@ -575,6 +619,12 @@ V(x) =</string>
    </property>
   </action>
   <action name="actionDisplay_Solutions_Dock">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Display Solutions Dock</string>
    </property>
@@ -620,11 +670,20 @@ V(x) =</string>
    </property>
   </action>
   <action name="actionPlots_in_Separate_Windows_2">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Plots in Separate Windows</string>
    </property>
   </action>
   <action name="actionPlots_in_Same_Window">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
    <property name="text">
     <string>Plots in Same Window</string>
    </property>

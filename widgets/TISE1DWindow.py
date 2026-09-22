@@ -1,4 +1,7 @@
 # This Python file uses the following encoding: utf-8
+import numpy as np
+import sympy as sp
+
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QTabWidget, QLineEdit, QPushButton, QCheckBox, QPlainTextEdit
 
@@ -32,10 +35,12 @@ class TISE1DWindow(AbstractUIFileWindow):
         self.widget_dict["showGridCheckBox"] = self.window.findChild(QCheckBox, "showGridCheckBox")
         self.widget_dict["showAxesCheckBox"] = self.window.findChild(QCheckBox, "showAxesCheckBox")
         self.widget_dict["showAxisLabelsCheckBox"] = self.window.findChild(QCheckBox, "showAxisLabelsCheckBox")
-        self.widget_dict["showXTicks"] = self.window.findChild(QCheckBox, "showXTicksCheckBox")
-        self.widget_dict["showVTicks"] = self.window.findChild(QCheckBox, "showVTicksCheckBox")
-        self.widget_dict["showSolnTicks"] = self.window.findChild(QCheckBox, "showSolnTicksCheckBox")
-        self.widget_dict["showLegend"] = self.window.findChild(QCheckBox, "showLegendCheckBox")
+        self.widget_dict["showXTicksCheckBox"] = self.window.findChild(QCheckBox, "showXTicksCheckBox")
+        self.widget_dict["showVTicksCheckBox"] = self.window.findChild(QCheckBox, "showVTicksCheckBox")
+        self.widget_dict["showSolnTicksCheckBox"] = self.window.findChild(QCheckBox, "showSolnTicksCheckBox")
+        self.widget_dict["showBoldVZeroLineCheckBox"] = self.window.findChild(QCheckBox, "showBoldVZeroLineCheckBox")
+        self.widget_dict["showBoldSolnZeroLineCheckBox"] = self.window.findChild(QCheckBox, "showBoldSolnZeroLineCheckBox")
+        self.widget_dict["showLegendCheckBox"] = self.window.findChild(QCheckBox, "showLegendCheckBox")
         self.widget_dict["VFunctionTextEdit"] = self.window.findChild(QPlainTextEdit, "VFunctionTextEdit")
         return
 
@@ -48,18 +53,44 @@ class TISE1DWindow(AbstractUIFileWindow):
         self._setVMax()
         self._setSolnMin()
         self._setSolnMax()
+
+        self._setVFunction()
         return
 
     def _setXMin(self):
         def signal():
-            # TODO
-            # self.mdiArea.wavefnWindow
-            print("Hello")
+            if (not self.widget_dict["xMinLineEdit"].text()):
+                xmin = self.mdiArea.wavefnXMinDefault
+            else:
+                xmin = float(self.widget_dict["xMinLineEdit"].text())
+            if (not self.widget_dict["xMaxLineEdit"].text()):
+                xmax = self.mdiArea.wavefnXMaxDefault
+            else:
+                xmax = float(self.widget_dict["xMaxLineEdit"].text())
+            if (xmax <= xmin):
+                xmin = self.mdiArea.wavefnXMinDefault
+                xmax = self.mdiArea.wavefnXMaxDefault
+            self.mdiArea.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
             return
         self.widget_dict["xMinLineEdit"].textChanged.connect(signal)
         return
 
     def _setXMax(self):
+        def signal():
+            if (not self.widget_dict["xMinLineEdit"].text()):
+                xmin = self.mdiArea.wavefnXMinDefault
+            else:
+                xmin = float(self.widget_dict["xMinLineEdit"].text())
+            if (not self.widget_dict["xMaxLineEdit"].text()):
+                xmax = self.mdiArea.wavefnXMaxDefault
+            else:
+                xmax = float(self.widget_dict["xMaxLineEdit"].text())
+            if (xmax <= xmin):
+                xmin = self.mdiArea.wavefnXMinDefault
+                xmax = self.mdiArea.wavefnXMaxDefault
+            self.mdiArea.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
+            return
+        self.widget_dict["xMaxLineEdit"].textChanged.connect(signal)
         return
 
     def _setVMin(self):
@@ -72,6 +103,9 @@ class TISE1DWindow(AbstractUIFileWindow):
         return
 
     def _setSolnMax(self):
+        return
+
+    def _setVFunction(self):
         return
 
     # set up dock area (pass proportions of the dock area and central widget area as arguments)

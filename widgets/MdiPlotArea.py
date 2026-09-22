@@ -10,25 +10,20 @@ import pyqtgraph as pg
 class MdiPlotArea(QMdiArea):
     def __init__(self, plotsInSeparateWindows):
         super().__init__()
-        self.numWindows = 0
         self.windows = dict()
         self.plotItems = dict()
-
         # choose whether to put plots in separate windows or in the same window
         self.plotsInSeparateWindows = plotsInSeparateWindows
         self._initPlotsSeparateWindows() if self.plotsInSeparateWindows else self._initPlotsSameWindow()
-
         # automatically arrange subwindows to tile the MDI area
         self.tileSubWindows()
-
-        #self._initWavefnPlotItem()
-        #self._initEnrgLddrPlotItem()
-
-        '''
-        self._initWavefnWindow()
-        self._initEnrgLddrWindow()
-        '''
-
+        # plot defaults
+        self.wavefnXMinDefault = -1
+        self.wavefnXMaxDefault = 1
+        self.wavefnVMinDefault = -1
+        self.wavefnVMaxDefault = 1
+        self.wavefnSolnMinDefault = -1
+        self.wavefnSolnMaxDefault = 1
 
     # window and plot item should be initialized in the same function, since it seems the plot item needs to be in a window to get the scene()
     # make one function for plots in separate windows
@@ -60,7 +55,7 @@ class MdiPlotArea(QMdiArea):
         updateViews()
         # show grid lines, embolden zero-lines
         self.plotItems["wavefnPlotItem"].showGrid(x=True, y=True)
-        boldPen = pg.mkPen(color="white", width=2, style=Qt.SolidLine)
+        boldPen = pg.mkPen(color="gray", width=2, style=Qt.SolidLine)
         hLine1 = pg.InfiniteLine(pos=0, angle=0, pen=boldPen, movable=False, bounds=None)
         hLine2 = pg.InfiniteLine(pos=0, angle=0, pen=boldPen, movable=False, bounds=None)
         vLine = pg.InfiniteLine(pos=0, angle=90, pen=boldPen, movable=False, bounds=None)
@@ -69,6 +64,18 @@ class MdiPlotArea(QMdiArea):
         self.plotItems["wavefnPlotItem"].addItem(vLine)
 
         # energy ladder plot window
+        # create the window
+        self.addSubWindow(MdiPlotWindow(parent=self, winTitle="Energy Ladder Plot", oneWindow=True))
+        self.windows["elddrWindow"] = self.subWindowList()[1]
+        # add the energy ladder plot
+        self.plotItems["elddrPlotItem"] = self.windows["elddrWindow"].widget().addPlot()
+        self.plotItems["elddrPlotItem"].setLabel("left", "Energy")
+        self.plotItems["elddrPlotItem"].showAxis("right")
+        # hide tick marks and labels on horizontal axis
+        self.plotItems["elddrPlotItem"].getAxis("bottom").setTickPen(None)
+        self.plotItems["elddrPlotItem"].getAxis("bottom").setStyle(showValues=False)
+        # window is hidden by default
+        self.windows["elddrWindow"].hide()
 
         # energy vs parameter window
         return
@@ -95,22 +102,3 @@ class MdiPlotArea(QMdiArea):
         self.windows.clear()
         return
 
-
-    def addWindow(self):
-        self.addSubWindow(MdiPlotWindow())
-        self.numWindows = self.numWindows + 1
-
-    '''
-    def removeWindow(self):
-        self.removeSubWindow()
-        self.numWindows = self.numWindows - 1
-    '''
-
-    # called automatically when widget is resized
-    '''
-    def resizeEvent(self, event):
-        self.windows["wavefnWindow"].width = self.frameGeometry().width()
-        self.windows["wavefnWindow"].height = self.frameGeometry().height()
-        self.windows["wavefnWindow"].setGeometry(0, 0, self.windows["wavefnWindow"].width, self.windows["wavefnWindow"].height)
-        return
-    '''
