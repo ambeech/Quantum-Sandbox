@@ -78,3 +78,23 @@ class AbstractUIFileWindow(metaclass = ABCMeta):
         else:
             raise KeyError(f"Widget named {buttonNameStr} not found in widget dictionary.")
         return
+
+    # read a setting from settings.json
+    def readSettingFromJson(self, *argv):
+        # open settings.json, get json root for calling window
+        with open("settings.json", 'r') as file:
+            json_str = file.read()
+        json_obj = json.loads(json_str)
+        obj_temp = json_obj[self.ui_name]
+        # get the json entry indicated by *argv within root for calling window
+        for arg in argv:
+            obj_temp = obj_temp[arg]
+        return obj_temp
+
+    # write a setting to settings.json
+    # TODO
+    def writeSettingToJson(self, setting_value, *argv):
+        for arg in argv:
+            pass
+        return
+

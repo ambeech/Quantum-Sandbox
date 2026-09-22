@@ -63,7 +63,17 @@
      <addaction name="actionEnergy_Ladder_Plot_2"/>
      <addaction name="actionEnergy_vs_Parameter_Plot_2"/>
      <addaction name="actionAll_Plots"/>
+     <addaction name="actionAll_Plots_Side_by_Side"/>
     </widget>
+    <widget class="QMenu" name="menuPlot_Mode_2">
+     <property name="title">
+      <string>Plot Mode</string>
+     </property>
+     <addaction name="actionPlots_in_Separate_Windows_2"/>
+     <addaction name="actionPlots_in_Same_Window"/>
+    </widget>
+    <addaction name="menuPlot_Mode_2"/>
+    <addaction name="separator"/>
     <addaction name="actionWavefunction_Plot"/>
     <addaction name="actionEnergy_Ladder_Plot"/>
     <addaction name="actionEnergy_vs_Parameter_Plot"/>
@@ -451,7 +461,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>211</width>
+          <width>180</width>
           <height>285</height>
          </rect>
         </property>
@@ -489,7 +499,7 @@ V(x) =</string>
          <rect>
           <x>0</x>
           <y>0</y>
-          <width>211</width>
+          <width>180</width>
           <height>285</height>
          </rect>
         </property>
@@ -591,12 +601,32 @@ V(x) =</string>
   </action>
   <action name="actionAll_Plots">
    <property name="text">
-    <string>All Plots</string>
+    <string>All Plots (Tabbed View)</string>
    </property>
   </action>
   <action name="actionHow_to_Use_This_Module">
    <property name="text">
     <string>How to Use This Module</string>
+   </property>
+  </action>
+  <action name="actionPlots_in_Separate_Windows">
+   <property name="text">
+    <string>Plots in Separate Windows</string>
+   </property>
+  </action>
+  <action name="actionAll_Plots_Side_by_Side">
+   <property name="text">
+    <string>All Plots (Side-by-Side)</string>
+   </property>
+  </action>
+  <action name="actionPlots_in_Separate_Windows_2">
+   <property name="text">
+    <string>Plots in Separate Windows</string>
+   </property>
+  </action>
+  <action name="actionPlots_in_Same_Window">
+   <property name="text">
+    <string>Plots in Same Window</string>
    </property>
   </action>
  </widget>

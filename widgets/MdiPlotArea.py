@@ -1,5 +1,6 @@
 # This Python file uses the following encoding: utf-8
-from PySide6.QtWidgets import QMdiArea, QMdiSubWindow
+from PySide6.QtWidgets import QMdiArea
+from PySide6.QtCore import Qt
 
 from widgets.MdiPlotWindow import MdiPlotWindow
 
@@ -7,13 +8,19 @@ import pyqtgraph as pg
 
 
 class MdiPlotArea(QMdiArea):
-    def __init__(self):
+    def __init__(self, plotsInSeparateWindows):
         super().__init__()
         self.numWindows = 0
         self.windows = dict()
         self.plotItems = dict()
-        self.plotsInSeparateWindows = True # TODO: Configure this in settings.json
+
+        # choose whether to put plots in separate windows or in the same window
+        self.plotsInSeparateWindows = plotsInSeparateWindows
         self._initPlotsSeparateWindows() if self.plotsInSeparateWindows else self._initPlotsSameWindow()
+
+        # automatically arrange subwindows to tile the MDI area
+        self.tileSubWindows()
+
         #self._initWavefnPlotItem()
         #self._initEnrgLddrPlotItem()
 
@@ -22,64 +29,53 @@ class MdiPlotArea(QMdiArea):
         self._initEnrgLddrWindow()
         '''
 
+
     # window and plot item should be initialized in the same function, since it seems the plot item needs to be in a window to get the scene()
     # make one function for plots in separate windows
     # make one more function for plots in the same window
     def _initPlotsSeparateWindows(self):
+        # wavefunction plot window
         # create the window
-        self.addSubWindow(QMdiSubWindow())
+        self.addSubWindow(MdiPlotWindow(parent=self, winTitle="Wavefunction Plot", oneWindow=True))
         self.windows["wavefnWindow"] = self.subWindowList()[0]
-        self.windows["wavefnWindow"].setWidget(pg.GraphicsLayoutWidget(show = True, title = "Wavefunction Plot"))
-
         # add the wavefunction plot
         self.plotItems["wavefnPlotItem"] = self.windows["wavefnWindow"].widget().addPlot()
         self.plotItems["wavefnPlotItem"].setLabel("bottom", "Position")
         self.plotItems["wavefnPlotItem"].setLabel("left", "Potential Energy")
-
         # make the right axis visible
         self.plotItems["wavefnPlotItem"].showAxis("right")
         self.plotItems["wavefnPlotItem"].setLabel("right", "Eigenfunctions")
-
         # create a pg.ViewBox to hold eigenfunction plots
         # plotting on potential energy axis involves calling plot() from self.plotItems["wavefnPlotItem"]
         # plotting on eigenfunction axis involves defining a pg.PlotCurveItem(), then calling eigfnVB.addItem(), with the PlotCurveItem as an argument
         eigfnVB = pg.ViewBox()
-        self.plotItems["wavefnPlotItem"].scene().addItem(eigfnVB) # TODO: scene returns NoneType when not in a pg.GraphicsLayoutWidget =======================================================================
+        self.plotItems["wavefnPlotItem"].scene().addItem(eigfnVB) # note that scene() returns NoneType when pg.PlotItem not in a pg.GraphicsLayoutWidget
         self.plotItems["wavefnPlotItem"].getAxis("right").linkToView(eigfnVB)
         eigfnVB.setXLink(self.plotItems["wavefnPlotItem"])
-
         # keep the second ViewBox's geometry in sync with the main plot
         def updateViews():
             eigfnVB.setGeometry(self.plotItems["wavefnPlotItem"].vb.sceneBoundingRect())
             eigfnVB.linkedViewChanged(self.plotItems["wavefnPlotItem"].vb, eigfnVB.XAxis)
         self.plotItems["wavefnPlotItem"].vb.sigResized.connect(updateViews)
         updateViews()
+        # show grid lines, embolden zero-lines
+        self.plotItems["wavefnPlotItem"].showGrid(x=True, y=True)
+        boldPen = pg.mkPen(color="white", width=2, style=Qt.SolidLine)
+        hLine1 = pg.InfiniteLine(pos=0, angle=0, pen=boldPen, movable=False, bounds=None)
+        hLine2 = pg.InfiniteLine(pos=0, angle=0, pen=boldPen, movable=False, bounds=None)
+        vLine = pg.InfiniteLine(pos=0, angle=90, pen=boldPen, movable=False, bounds=None)
+        self.plotItems["wavefnPlotItem"].addItem(hLine1)
+        eigfnVB.addItem(hLine2)
+        self.plotItems["wavefnPlotItem"].addItem(vLine)
+
+        # energy ladder plot window
+
+        # energy vs parameter window
         return
 
     def _initPlotsSameWindow(self):
 
         return
-
-    '''
-    # define pg.PlotItem for energy ladder
-    # TODO
-    def _initEnrgLddrPlotItem(self):
-        self.plots["enrgLddrPlotGLW"] = pg.GraphicsLayoutWidget()
-        return
-
-    # configure MdiPlotWindows
-    # TODO
-    def _configMdiPlotWindows(self):
-        if (self.plotsInSeparateWindows):
-            self.windows["Wavefunction Plot"] = MdiPlotWindow(title = "Wavefunction Plot")
-            self.windows["Energy Ladder Plot"] = MdiPlotWindow(title = "Energy Ladder Plot")
-            self.windows["Energy vs. Parameter Plot"] = MdiPlotWindow(title = "Energy vs. Parameter Plot")
-        elif (not self.plotsInSeparateWindows):
-            self.windows["Main Window"] = MdiPlotWindow(title = "")
-        else:
-            raise TypeError(f"Value {self.plotsInSeparateWindows} must be assigned a boolean value.")
-        return
-    '''
 
     # move plots to separate windows
     # TODO
@@ -111,7 +107,10 @@ class MdiPlotArea(QMdiArea):
     '''
 
     # called automatically when widget is resized
+    '''
     def resizeEvent(self, event):
-        mdiXLen = self.frameGeometry().width()
-        mdiYLen = self.frameGeometry().height()
-        self.windows["wavefnWindow"].setGeometry(0, 0, mdiXLen, mdiYLen)
+        self.windows["wavefnWindow"].width = self.frameGeometry().width()
+        self.windows["wavefnWindow"].height = self.frameGeometry().height()
+        self.windows["wavefnWindow"].setGeometry(0, 0, self.windows["wavefnWindow"].width, self.windows["wavefnWindow"].height)
+        return
+    '''

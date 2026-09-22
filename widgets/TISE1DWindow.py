@@ -54,8 +54,9 @@ class TISE1DWindow(AbstractUIFileWindow):
         def signal():
             # TODO
             # self.mdiArea.wavefnWindow
+            print("Hello")
             return
-        self.widget_dict["xMinLineEdit"].textChanged.connect(lambda : print("Hello"))
+        self.widget_dict["xMinLineEdit"].textChanged.connect(signal)
         return
 
     def _setXMax(self):
@@ -81,9 +82,9 @@ class TISE1DWindow(AbstractUIFileWindow):
         return
 
     # set up MDI area contents
-    # TODO (?)
+    # TODO: place settings for all windows in a settings dictionary; do this in AbstractUIFileWindow.py
     def _setupMDIArea(self):
         # create the MDIPlotArea and set as the central widget
-        self.mdiArea = MdiPlotArea()
+        self.mdiArea = MdiPlotArea(self.readSettingFromJson("plotsInSeparateWindows"))
         self.window.setCentralWidget(self.mdiArea)
         return

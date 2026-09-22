@@ -4,12 +4,12 @@
         "height" : 800,
         "minWidth" : 900,
         "minHeight" : 600,
-        "maintainAspectRatio" : true
+        "maintainAspectRatio" : false
     },
     "mainwindow" : {
 
     },
     "tise1Dwindow" : {
-
+        "plotsInSeparateWindows" : true
     }
 }
