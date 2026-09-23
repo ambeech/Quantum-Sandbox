@@ -219,41 +219,49 @@ class Ui_MainWindow(object):
 
         self.showGridCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showGridCheckBox.setObjectName(u"showGridCheckBox")
+        self.showGridCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showGridCheckBox)
 
         self.showAxesCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showAxesCheckBox.setObjectName(u"showAxesCheckBox")
+        self.showAxesCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showAxesCheckBox)
 
         self.showAxisLabelsCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showAxisLabelsCheckBox.setObjectName(u"showAxisLabelsCheckBox")
+        self.showAxisLabelsCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showAxisLabelsCheckBox)
 
         self.showXTicksCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showXTicksCheckBox.setObjectName(u"showXTicksCheckBox")
+        self.showXTicksCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showXTicksCheckBox)
 
         self.showVTicksCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showVTicksCheckBox.setObjectName(u"showVTicksCheckBox")
+        self.showVTicksCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showVTicksCheckBox)
 
         self.showSolnTicksCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showSolnTicksCheckBox.setObjectName(u"showSolnTicksCheckBox")
+        self.showSolnTicksCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showSolnTicksCheckBox)
 
         self.showBoldVZeroLineCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showBoldVZeroLineCheckBox.setObjectName(u"showBoldVZeroLineCheckBox")
+        self.showBoldVZeroLineCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showBoldVZeroLineCheckBox)
 
         self.showBoldSolnZeroLineCheckBox = QCheckBox(self.scrollAreaWidgetContents)
         self.showBoldSolnZeroLineCheckBox.setObjectName(u"showBoldSolnZeroLineCheckBox")
+        self.showBoldSolnZeroLineCheckBox.setChecked(True)
 
         self.verticalLayout_3.addWidget(self.showBoldSolnZeroLineCheckBox)
 

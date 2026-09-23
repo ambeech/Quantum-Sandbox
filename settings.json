@@ -10,6 +10,7 @@
 
     },
     "tise1Dwindow" : {
-        "plotsInSeparateWindows" : true
+        "plotsInSeparateWindows" : true,
+        "plotHorizontalResolution" : 201
     }
 }

@@ -11,10 +11,21 @@ from widgets.MdiPlotArea import MdiPlotArea
 
 from classes.PlotState import PlotState
 
+# evaluate sympy expression on array
+def evalExprOnArray(expr, symbol, arr):
+    result = np.zeros_like(arr)
+    for i in range(len(arr)):
+        result[i] = expr.subs(symbol, arr[i])
+    return result
 
 class TISE1DWindow(AbstractUIFileWindow):
     def __init__(self, app, ui_name):
         super().__init__(app, ui_name)
+        # sympy symbols and expressions
+        self.symbols = dict()
+        self.symbols["x"] = sp.symbols("x")
+        self.VExpr = sp.sympify("0")
+        # setup
         self._createAndResizeWindow()
         self._setupDockArea(leftDockScale = 1, rightDockScale = 1, centralWidgetScale = 2)
         self._setupMDIArea()
@@ -60,17 +71,22 @@ class TISE1DWindow(AbstractUIFileWindow):
     def _setXMin(self):
         def signal():
             if (not self.widget_dict["xMinLineEdit"].text()):
-                xmin = self.mdiArea.wavefnXMinDefault
+                xmin = self.plotMdi.wavefnXMinDefault
             else:
                 xmin = float(self.widget_dict["xMinLineEdit"].text())
             if (not self.widget_dict["xMaxLineEdit"].text()):
-                xmax = self.mdiArea.wavefnXMaxDefault
+                xmax = self.plotMdi.wavefnXMaxDefault
             else:
                 xmax = float(self.widget_dict["xMaxLineEdit"].text())
             if (xmax <= xmin):
-                xmin = self.mdiArea.wavefnXMinDefault
-                xmax = self.mdiArea.wavefnXMaxDefault
-            self.mdiArea.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
+                xmin = self.plotMdi.wavefnXMinDefault
+                xmax = self.plotMdi.wavefnXMaxDefault
+            self.plotMdi.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
+            # need to delete current V plot, then adjust x array and potential energy plot after adjusting bounds
+            self.plotMdi.plotItems["wavefnPlotItem"].removeItem(self.plotMdi.VCurve)
+            self.plotMdi.xArr = np.linspace(xmin, xmax, self.plotMdi.xResolution)
+            self.plotMdi.VArr = evalExprOnArray(self.VExpr, self.symbols["x"], self.plotMdi.xArr)
+            self.plotMdi.VCurve = self.plotMdi.plotItems["wavefnPlotItem"].plot(self.plotMdi.xArr, self.plotMdi.VArr, pen=self.plotMdi.VDefaultPen)
             return
         self.widget_dict["xMinLineEdit"].textChanged.connect(signal)
         return
@@ -78,17 +94,22 @@ class TISE1DWindow(AbstractUIFileWindow):
     def _setXMax(self):
         def signal():
             if (not self.widget_dict["xMinLineEdit"].text()):
-                xmin = self.mdiArea.wavefnXMinDefault
+                xmin = self.plotMdi.wavefnXMinDefault
             else:
                 xmin = float(self.widget_dict["xMinLineEdit"].text())
             if (not self.widget_dict["xMaxLineEdit"].text()):
-                xmax = self.mdiArea.wavefnXMaxDefault
+                xmax = self.plotMdi.wavefnXMaxDefault
             else:
                 xmax = float(self.widget_dict["xMaxLineEdit"].text())
             if (xmax <= xmin):
-                xmin = self.mdiArea.wavefnXMinDefault
-                xmax = self.mdiArea.wavefnXMaxDefault
-            self.mdiArea.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
+                xmin = self.plotMdi.wavefnXMinDefault
+                xmax = self.plotMdi.wavefnXMaxDefault
+            self.plotMdi.plotItems["wavefnPlotItem"].setXRange(xmin, xmax, padding=0)
+            # need to delete current V plot, then adjust x array and potential energy plot after adjusting bounds
+            self.plotMdi.plotItems["wavefnPlotItem"].removeItem(self.plotMdi.VCurve)
+            self.plotMdi.xArr = np.linspace(xmin, xmax, self.plotMdi.xResolution)
+            self.plotMdi.VArr = evalExprOnArray(self.VExpr, self.symbols["x"], self.plotMdi.xArr)
+            self.plotMdi.VCurve = self.plotMdi.plotItems["wavefnPlotItem"].plot(self.plotMdi.xArr, self.plotMdi.VArr, pen=self.plotMdi.VDefaultPen)
             return
         self.widget_dict["xMaxLineEdit"].textChanged.connect(signal)
         return
@@ -106,6 +127,13 @@ class TISE1DWindow(AbstractUIFileWindow):
         return
 
     def _setVFunction(self):
+        def signal():
+            self.plotMdi.plotItems["wavefnPlotItem"].removeItem(self.plotMdi.VCurve)
+            self.VExpr = sp.sympify(self.widget_dict["VFunctionTextEdit"].toPlainText())
+            self.plotMdi.VArr = evalExprOnArray(self.VExpr, self.symbols["x"], self.plotMdi.xArr)
+            self.plotMdi.VCurve = self.plotMdi.plotItems["wavefnPlotItem"].plot(self.plotMdi.xArr, self.plotMdi.VArr, pen=self.plotMdi.VDefaultPen)
+            return
+        self.widget_dict["VFunctionTextEdit"].textChanged.connect(signal)
         return
 
     # set up dock area (pass proportions of the dock area and central widget area as arguments)
@@ -119,6 +147,6 @@ class TISE1DWindow(AbstractUIFileWindow):
     # TODO: place settings for all windows in a settings dictionary; do this in AbstractUIFileWindow.py
     def _setupMDIArea(self):
         # create the MDIPlotArea and set as the central widget
-        self.mdiArea = MdiPlotArea(self.readSettingFromJson("plotsInSeparateWindows"))
-        self.window.setCentralWidget(self.mdiArea)
+        self.plotMdi = MdiPlotArea(self, self.readSettingFromJson("plotsInSeparateWindows"))
+        self.window.setCentralWidget(self.plotMdi)
         return

@@ -250,12 +250,18 @@
              <property name="text">
               <string>Show Grid</string>
              </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
             </widget>
            </item>
            <item>
             <widget class="QCheckBox" name="showAxesCheckBox">
              <property name="text">
               <string>Show Axes</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
@@ -264,12 +270,18 @@
              <property name="text">
               <string>Show Axis Labels</string>
              </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
             </widget>
            </item>
            <item>
             <widget class="QCheckBox" name="showXTicksCheckBox">
              <property name="text">
               <string>Show x Ticks</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
@@ -278,12 +290,18 @@
              <property name="text">
               <string>Show V Ticks</string>
              </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
             </widget>
            </item>
            <item>
             <widget class="QCheckBox" name="showSolnTicksCheckBox">
              <property name="text">
               <string>Show Soln. Ticks</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
@@ -292,12 +310,18 @@
              <property name="text">
               <string>Show Bold V Zero-Line</string>
              </property>
+             <property name="checked">
+              <bool>true</bool>
+             </property>
             </widget>
            </item>
            <item>
             <widget class="QCheckBox" name="showBoldSolnZeroLineCheckBox">
              <property name="text">
               <string>Show Bold Soln. Zero-Line</string>
+             </property>
+             <property name="checked">
+              <bool>true</bool>
              </property>
             </widget>
            </item>
