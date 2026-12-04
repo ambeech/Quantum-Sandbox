@@ -8,6 +8,10 @@ from widgets.MdiPlotWindow import MdiPlotWindow
 
 import pyqtgraph as pg
 
+#pg.PlotItem.dragMoveEvent
+#pg.PlotItem.resizeEvent
+#pg.PlotItem.sceneEvent
+#pg.PlotItem.wheelEvent
 
 class MdiPlotArea(QMdiArea):
     def __init__(self, parent, plotsInSeparateWindows):
